@@ -3,11 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DrawCompanion 2.0 — PaintTool SAI2 のデスクトップ相棒</title>
-<meta name="description" content="PaintTool SAI2 のそばで寄り添うデスクトップ相棒。作画時間を自動で記録し、毎日の練習を組み立て、クロッキーや模写の参考画像はキャンバスを邪魔しない小さなウィンドウで表示します。">
-<meta property="og:title" content="DrawCompanion 2.0">
-<meta property="og:description" content="SAI2 のデスクトップ相棒：作画時間の自動記録、毎日の練習、邪魔にならない参考ウィンドウ。">
-<meta property="og:image" content="https://straydog3301.github.io/SAI2_DrawCompanion/img/hero.webp">
+<title>DrawCompanion：SAI2 にゆがみブラシ・レイヤー効果・ブラシ取り込みを追加</title>
+<meta name="description" content="PaintTool SAI2 拡張ツール：ゆがみブラシ、レイヤー効果、調整レイヤー、コマ撮りアニメーション、操作履歴、自動アクションを SAI2 の中で。タイムラプス録画と CSP・Photoshop・Procreate ブラシの取り込みは無料。14 日間の無料体験あり。">
+<meta property="og:title" content="DrawCompanion：SAI2 にない機能を、SAI2 の中に">
+<meta property="og:description" content="ゆがみブラシ、レイヤー効果、調整レイヤー、アニメーション、操作履歴、自動アクション。タイムラプスとブラシ取り込みは無料、14 日間の無料体験。">
+<meta property="og:image" content="https://straydog3301.github.io/SAI2_DrawCompanion/img/og-ja.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="zh-Hant" href="https://straydog3301.github.io/SAI2_DrawCompanion/">
 <link rel="alternate" hreflang="en" href="https://straydog3301.github.io/SAI2_DrawCompanion/en/">
 <link rel="alternate" hreflang="ja" href="https://straydog3301.github.io/SAI2_DrawCompanion/ja/">
@@ -17,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../site.css?v=20261126c">
 </head>
 <body>
 
@@ -25,7 +28,8 @@
   <div class="wrap">
     <a class="brand" href="#top"><picture><source srcset="../img/logo-dark.png" media="(prefers-color-scheme: light)"><img src="../img/logo-light.png" alt="" width="32" height="32"></picture>DrawCompanion</a>
     <div class="links">
-      <a href="#features">機能</a>
+      <a href="#pro">拡張機能</a>
+      <a href="#features">作画サポート</a>
       <a href="#start">はじめかた</a>
       <a href="#updates">更新履歴</a>
       <a href="#faq">よくある質問</a>
@@ -38,22 +42,129 @@
 
 <header class="hero" id="top">
   <div class="wrap">
-    <span class="badge">バージョン 2.0</span>
-    <h1>いっしょに描いてくれる<br><span class="hl">SAI2 のデスクトップ相棒</span></h1>
-    <p class="lead">DrawCompanion は PaintTool SAI2 のそばで静かに寄り添います。作品ごとの作画時間を自動で記録し、毎日の練習を組み立て、クロッキーや模写の参考画像はキャンバスを邪魔しない小さなウィンドウで表示します。</p>
+    <span class="badge">PaintTool SAI2 拡張ツール</span>
+    <h1>SAI2 にない機能を、<br><span class="hl">SAI2 の中に追加</span></h1>
+    <p class="lead">ゆがみブラシ、レイヤー効果、調整レイヤー、コマ撮りアニメーション、操作履歴、自動アクションを、SAI2 のメニューやパネルにそのまま追加します。タイムラプス録画と CSP／Photoshop／Procreate ブラシの取り込みは無料です。</p>
     <div class="cta">
       <a class="btn primary" href="https://github.com/straydog3301/SAI2_DrawCompanion/releases/latest/download/DrawCompanion2.zip">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
-        2.0 をダウンロード（zip）
+        無料ダウンロード（zip）
       </a>
-      <a class="btn ghost" href="#start">はじめかた</a>
+      <a class="btn ghost" href="https://drawmate.gumroad.com/l/drawcompanion-14day" rel="noopener">14 日間の無料体験</a>
     </div>
-    <p class="note">Windows 10／11 · インストール不要、解凍するだけ · 以降はアプリ内でワンクリック更新</p>
-    <div class="hero-shot">
-      <img src="../img/hero.webp" width="1800" height="1100" alt="キャンバスの横にいるデスクトップペット「モモ」と吹き出し、クイックパネル（今日の進捗、デイリータスク、最近開いた作品のサムネイル、ショートカットボタン）">
+    <p class="note">拡張モジュールは<b>14 日間無料・カード登録不要</b> · 正規版 SAI2（2026 年版）が必要 · Windows 10／11、インストール不要</p>
+
+    <!-- デモ動画：.media の中の <svg> を
+         <video src="../img/demo-liquify.mp4" autoplay muted loop playsinline></video> に置き換え -->
+    <h2 class="demos-title">拡張モジュールの 6 大機能<span class="tag pro">14 日間無料</span></h2>
+    <div class="demos three">
+      <div class="demo">
+        <div class="media"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12c3-5 6 5 9 0s5-4 7-2"/><path d="M4 17c3-3 6 3 9 0s5-2 7-1"/><path d="M4 7c3-3 6 3 9 0s5-2 7-1"/></svg></div>
+        <div class="body"><h3>ゆがみブラシ</h3><p>前方ワープ、渦、縮小、膨張。筆圧にも対応。顔の形やポーズの修正に別ソフトは不要、1 ストロークごとに Ctrl+Z できます。</p></div>
+      </div>
+      <div class="demo">
+        <div class="media"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="13" height="13" rx="2" opacity=".45"/><rect x="4" y="4" width="13" height="13" rx="2"/><path d="M10.5 7.5v6M7.5 10.5h6"/></svg></div>
+        <div class="body"><h3>レイヤー効果</h3><p>ドロップシャドウ、外側の光彩、内側の光彩、境界線、エンボス。描きながらリアルタイムに更新されます。</p></div>
+      </div>
+      <div class="demo">
+        <div class="media"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" opacity=".35"/></svg></div>
+        <div class="body"><h3>調整レイヤー</h3><p>トーンカーブ、レベル補正、グラデーションマップなどの色調補正をレイヤーとして重ねられます。元の絵はそのまま、あとから数値の変更や非表示も自由です。</p></div>
+      </div>
+      <div class="demo">
+        <div class="media"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 5v14M16 5v14M3 9.5h5M3 14.5h5M16 9.5h5M16 14.5h5"/></svg></div>
+        <div class="body"><h3>コマ撮りアニメーション</h3><p>コマごとに表示時間を設定、サムネイルをドラッグで並べ替え。MP4、GIF、APNG、連番画像で書き出せます。</p></div>
+      </div>
+      <div class="demo">
+        <div class="media"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2" fill="currentColor"/><circle cx="4.5" cy="18" r="1.2"/></svg></div>
+        <div class="body"><h3>操作履歴パネル</h3><p>行った操作を一覧表示。クリックでその時点に戻れ、スナップショットでいつでも好きな状態に戻せます。</p></div>
+      </div>
+      <div class="demo">
+        <div class="media"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg></div>
+        <div class="body"><h3>自動アクション</h3><p>Photoshop のアクションのように、フィルタやレイヤーの不透明度・合成モードなどの操作を記録し、別のレイヤーやファイルにワンクリックで再生します。</p></div>
+      </div>
     </div>
 
-    <div class="pillars">
+    <h2 class="demos-title">無料で使える<span class="tag free">無料</span></h2>
+    <div class="demos">
+      <div class="demo">
+        <div class="media"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3z"/><path d="M9 9.5V12l1.8 1.2"/></svg></div>
+        <div class="body"><h3>タイムラプス録画</h3><p>描いている間に自動で録画、用紙だけの録画も可能。作品ごとに 1 本の動画にまとまり、結合や指定の長さ（例：60 秒）での書き出しで、そのまま SNS に投稿できます。</p></div>
+      </div>
+      <div class="demo">
+        <div class="media"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21c3 0 5-1.5 5-4a3 3 0 0 0-6 0"/><path d="M8 17 19 6a2 2 0 0 0-3-3L5 14"/></svg></div>
+        <div class="body"><h3>ブラシの取り込み</h3><p>CLIP STUDIO PAINT（.sut／.sutg）、Photoshop（.abr）、Procreate のブラシを SAI2 用に変換。プレビューしてから選んで取り込めます。</p></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="pro">
+  <div class="wrap">
+    <div class="sec-title">
+      <h2>拡張モジュールの全機能</h2>
+      <p>すべて SAI2 のメニュー、レイヤーパネル、ツールに直接追加。ソフトを切り替える必要はありません</p>
+    </div>
+    <div class="pro-grid">
+      <div class="box"><h3>フィルタ</h3><ul>
+        <li>トーンカーブ、レベル補正、カラーバランス</li>
+        <li>グラデーションマップ（グラデーションセット付き）</li>
+        <li>移動ぼかし、放射状ぼかし</li>
+        <li>色収差、ノイズ、ビネット、グロー</li>
+        <li>線画抽出、ハイパスなど</li>
+      </ul></div>
+      <div class="box"><h3>レイヤー</h3><ul>
+        <li>レイヤー効果：ドロップシャドウ、外側／内側の光彩、境界線、エンボス</li>
+        <li>調整レイヤー</li>
+        <li>レイヤーカラーラベル</li>
+        <li>選択範囲の保存／読み込み</li>
+        <li>選択・スポイト時に指定レイヤーを無視</li>
+      </ul></div>
+      <div class="box"><h3>ブラシと色</h3><ul>
+        <li>ゆがみブラシ（前方ワープ、渦、縮小、膨張）</li>
+        <li>ブラシの新設定：塗り重ねなし、水彩境界</li>
+        <li>散布ブラシの色の揺らぎを筆圧に連動</li>
+        <li>Gamut Lock カラーホイール</li>
+      </ul></div>
+      <div class="box"><h3>アニメーションと作業効率</h3><ul>
+        <li>コマ撮りアニメーション（コマごとの表示時間）</li>
+        <li>MP4、GIF、APNG、連番画像で書き出し</li>
+        <li>操作履歴パネルと自動アクション</li>
+        <li>機能ごとにオン／オフ、ショートカット設定</li>
+      </ul></div>
+    </div>
+    <p class="free-line"><b>ライセンスなしでも使える：</b>タイムラプス録画、ブラシの整理とほかのソフトからの取り込み、SAI2 インターフェーステーマ、2 値化／ポスタリゼーション／モザイク、そして下の作画サポート機能すべて。</p>
+
+    <div class="offer">
+      <div class="card main">
+        <h3>まずは 14 日間無料で</h3>
+        <p>Gumroad で無料の体験キーを受け取り（$0、カード登録不要）、アプリの「Mod」ページに貼り付けると、14 日間すべての機能を使えます。</p>
+        <a class="btn primary" href="https://drawmate.gumroad.com/l/drawcompanion-14day" rel="noopener">無料の体験キーを受け取る</a>
+      </div>
+      <div class="card">
+        <h3>気に入ったら買い切りで</h3>
+        <ul>
+          <li>一度の購入でずっと使える（サブスクではありません）</li>
+          <li>PC を替えても同じキーで再アクティベート</li>
+          <li>Gumroad でクレジットカード・PayPal 払い</li>
+        </ul>
+        <a class="btn ghost" href="buy.html">価格を見て購入</a>
+      </div>
+    </div>
+    <p class="req-line"><b>正規ライセンスの PaintTool SAI Ver.2（2026 年版）が必要です</b>：現在 2026.10.19・2026.11.20・2026.11.29 に対応。SAI2 が更新されても DrawCompanion がすぐに追従し、ライセンスが無効になることはありません。</p>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="sec-title">
+      <h2>おまけ：無料の作画サポート</h2>
+      <p>ライセンス不要。作画時間の自動記録、毎日の練習、キャンバスを邪魔しない参考ウィンドウ。下の画面は中国語表示ですが、アプリは日本語・英語でも使えます。</p>
+    </div>
+    <div class="hero-shot" style="margin-top:0">
+      <img src="../img/hero.webp" width="1800" height="1100" loading="lazy" alt="キャンバスの横にいるデスクトップペット「モモ」と吹き出し、クイックパネル（今日の進捗、デイリータスク、最近開いた作品のサムネイル、ショートカットボタン）">
+    </div>
+    <div class="pillars" style="margin-bottom:8px">
       <div class="pillar">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></div>
         <h3>起動しておくだけで記録</h3>
@@ -69,38 +180,6 @@
         <h3>画面を占領しない</h3>
         <p>ふだんは小さなペットが一匹いるだけ。参考画像はマウスが通り抜ける小窓なので、モニター 1 枚でも見ながら描けます。</p>
       </div>
-    </div>
-
-    <div class="sec-title" style="margin-top:72px">
-      <h2>2.0 の新機能</h2>
-      <p>1.x から全面的に作り直し、新しく加わった機能です</p>
-    </div>
-    <div class="pillars">
-      <div class="pillar">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M8 7h8M8 11h6"/></svg></div>
-        <h3>講座を自分で作る</h3>
-        <p>手順を書き、参考画像を置き、合格基準と採点項目を決め、自分の作品で AI 講評を調整。<code>.dccourse</code> として書き出して友達に渡せます。</p>
-      </div>
-      <div class="pillar">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20a6 6 0 0 1 12 0M14 20a4 4 0 0 1 7-2.6"/></svg></div>
-        <h3>コミュニティ講座ライブラリ</h3>
-        <p>講座を公開したり、ほかの人の講座をワンクリックで追加したり。作者はいつでも更新・公開停止でき、共有コードで直接渡すこともできます。</p>
-      </div>
-      <div class="pillar">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div>
-        <h3>自動更新</h3>
-        <p>新しいバージョンが出るとペットが教えてくれます。「更新して再起動」を押すだけ。記録と設定はそのまま、更新に問題があれば自動で前のバージョンに戻ります。</p>
-      </div>
-    </div>
-  </div>
-</header>
-
-<main>
-<section id="features">
-  <div class="wrap">
-    <div class="sec-title">
-      <h2>機能一覧</h2>
-      <p>2.0 の実際の画面（サンプルデータ、中国語表示）です。アプリは日本語・英語でも使えます。</p>
     </div>
 
     <div class="feature">
@@ -212,34 +291,6 @@
   </div>
 </section>
 
-<section id="pro">
-  <div class="wrap">
-    <div class="sec-title">
-      <h2>拡張モジュール</h2>
-      <p>SAI2 の中で使えるフィルタやレイヤー機能。ライセンスは買い切りです</p>
-    </div>
-    <div class="req">
-      <div class="box">
-        <h3>使える機能</h3>
-        <ul>
-          <li>フィルタ：トーンカーブ、レベル補正、カラーバランス、グラデーションマップ、移動／放射状ぼかし、色収差、ノイズ、線画抽出、ビネット、グロー、ハイパスなど</li>
-          <li>レイヤー効果、調整レイヤー、レイヤーカラーラベル</li>
-          <li>コマ撮りアニメーション、操作の記録と自動実行、ゆがみブラシ</li>
-        </ul>
-      </div>
-      <div class="box">
-        <h3>しくみ</h3>
-        <ul>
-          <li>Gumroad で一度購入すると、ライセンスキーがメールで届きます</li>
-          <li>アプリの「Mod」ページに貼り付けてアクティベート。SAI のライセンスにひも付き、再インストール後も同じキーで使えます</li>
-          <li>2 値化、ポスタリゼーション、モザイクは無料のまま。正規ライセンスの PaintTool SAI Ver.2（2026 年版）が必要です</li>
-        </ul>
-        <p style="margin:14px 0 0"><a class="btn primary small" href="buy.html">ライセンスを購入</a></p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section id="start">
   <div class="wrap">
     <div class="sec-title">
@@ -330,7 +381,16 @@
     <p class="update-how">アプリが自動で新バージョンを確認します。「設定 › 一般 › 更新」で「更新して再起動」を押してください。記録と設定はそのまま引き継がれます。</p>
 
     <details class="rel" open>
-      <summary><span class="ver">v2.5.3</span><span class="tag">現在のバージョン</span><span class="date">2026-11-25</span></summary>
+      <summary><span class="ver">v2.5.4</span><span class="tag">現在のバージョン</span><span class="date">2026-11-29</span></summary>
+      <p class="lead2">SAI2 2026.11.29 に対応しました。</p>
+      <h4>新機能</h4>
+      <ul>
+        <li><b>SAI2 2026.11.29 に対応</b>：フィルター、レイヤー効果、調整レイヤー、ブラシ設定、ゆがみ、アニメーションなどの拡張モジュールとライセンスが新しい版で使えます。2026.10.19・2026.11.20 も引き続き使えます</li>
+      </ul>
+    </details>
+
+    <details class="rel">
+      <summary><span class="ver">v2.5.3</span><span class="date">2026-11-25</span></summary>
       <p class="lead2">SAI2 2026.11.20 のレイヤー効果と、大きなキャンバスのアニメ書き出しが切れる問題を修正しました。</p>
       <h4>修正</h4>
       <ul>
@@ -372,6 +432,8 @@
       </ul>
     </details>
 
+    <details class="older">
+      <summary>以前のバージョンを表示</summary>
     <details class="rel">
       <summary><span class="ver">v2.5.0</span><span class="date">2026-11-19</span></summary>
       <p class="lead2">ブラシページと他ソフトのブラシ取り込み、ウィンドウの縁を歩いて壁を登るペット、離席リマインダーとルールの詳細設定。</p>
@@ -508,6 +570,7 @@
         <li><b>フォルダ版</b>：zip を解凍して実行、起動が速くなりました。更新はフォルダごと入れ替え、前のバージョンを残して戻せるようにしています</li>
       </ul>
     </details>
+    </details>
   </div>
 </section>
 
@@ -547,6 +610,18 @@
 <section id="faq">
   <div class="wrap faq">
     <div class="sec-title"><h2>よくある質問</h2></div>
+    <details>
+      <summary>拡張モジュールはどうやって試せますか？お金はかかりますか？</summary>
+      <p>DrawCompanion をダウンロードして起動し、<a href="https://drawmate.gumroad.com/l/drawcompanion-14day" rel="noopener">Gumroad で無料の体験キー</a>（$0、カード登録不要）を受け取ってください。アプリの「Mod」ページに貼り付けて「アクティベート」を押し、SAI2 を再起動すれば完了です。初回アクティベートから 14 日間すべての機能を使え、体験は SAI ライセンスごとに 1 回です。気に入ったら<a href="buy.html">購入ページ</a>から正式ライセンスをどうぞ。</p>
+    </details>
+    <details>
+      <summary>拡張モジュールにはどのバージョンの SAI2 が必要ですか？</summary>
+      <p>正規ライセンスの PaintTool SAI Ver.2、2026 年版（現在 2026.10.19・2026.11.20・2026.11.29 に対応）が必要で、ライセンスは SAI のライセンス証書にひも付きます。古い SAI2 や SAI1 では拡張モジュールは使えませんが、作画サポートやブラシの取り込みなどの無料機能は使えます。SAI2 の新しい版が出ても、DrawCompanion が対応するまでライセンスが無効になることはありません。</p>
+    </details>
+    <details>
+      <summary>レイヤー効果を使った作品は、モジュールのない人が開くと壊れますか？</summary>
+      <p>壊れません。モジュールは作品のファイル形式を変更しないため、モジュールのない SAI2 でも普通に開けます（追加した効果は表示されません）。ほかの人に渡すときは、レイヤーを結合するか PNG で書き出してください。</p>
+    </details>
     <details>
       <summary>アプリは日本語で使えますか？</summary>
       <p>はい。アプリと、SAI2 に追加されるメニューやダイアログは日本語・英語・繁体字中国語に対応しています。初期設定では Windows の表示言語に合わせ、「設定 › 一般 › 言語」で変更できます（再起動後に反映）。</p>
@@ -594,5 +669,6 @@
     <p>PaintTool SAI は株式会社システマックスの製品です。DrawCompanion は個人が開発した非公式の補助ツールです。</p>
   </div>
 </footer>
+<script src="../stats.js" defer></script>
 </body>
 </html>

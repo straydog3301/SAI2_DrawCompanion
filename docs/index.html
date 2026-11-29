@@ -3,11 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DrawCompanion 2.0</title>
-<meta name="description" content="陪你畫畫的 PaintTool SAI2 桌面小夥伴：自動記錄畫圖時間、每日練習任務、不占畫面的速寫與臨摹小窗，還能自己做課程分享到社群。2.0 正式版。">
-<meta property="og:title" content="DrawCompanion 2.0">
-<meta property="og:description" content="陪你畫畫的 SAI2 桌面小夥伴：自動記錄、每日練習、不占畫面的參考小窗。">
-<meta property="og:image" content="https://straydog3301.github.io/SAI2_DrawCompanion/img/hero.webp">
+<title>DrawCompanion：幫 SAI2 補上液化、圖層效果與 CSP 筆刷匯入</title>
+<meta name="description" content="PaintTool SAI2 擴充工具：液化筆刷、圖層效果、調整圖層、逐格動畫、步驟紀錄、自動動作，直接在 SAI2 裡用；縮時錄影與 CSP、Photoshop、Procreate 筆刷匯入免費。進階功能免費試用 14 天。">
+<meta property="og:title" content="DrawCompanion：SAI2 缺的功能，這裡幫你補上">
+<meta property="og:description" content="液化筆刷、圖層效果、調整圖層、逐格動畫、步驟紀錄、自動動作，直接在 SAI2 裡用。縮時錄影與筆刷匯入免費，進階功能免費試用 14 天。">
+<meta property="og:image" content="https://straydog3301.github.io/SAI2_DrawCompanion/img/og-zh.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="zh-Hant" href="https://straydog3301.github.io/SAI2_DrawCompanion/">
 <link rel="alternate" hreflang="en" href="https://straydog3301.github.io/SAI2_DrawCompanion/en/">
 <link rel="alternate" hreflang="ja" href="https://straydog3301.github.io/SAI2_DrawCompanion/ja/">
@@ -17,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=20261126c">
 </head>
 <body>
 
@@ -25,7 +28,8 @@
   <div class="wrap">
     <a class="brand" href="#top"><picture><source srcset="img/logo-dark.png" media="(prefers-color-scheme: light)"><img src="img/logo-light.png" alt="" width="32" height="32"></picture>DrawCompanion</a>
     <div class="links">
-      <a href="#features">功能</a>
+      <a href="#pro">進階功能</a>
+      <a href="#features">畫圖小幫手</a>
       <a href="#start">開始使用</a>
       <a href="#updates">更新紀錄</a>
       <a href="#feedback">回饋</a>
@@ -39,22 +43,167 @@
 
 <header class="hero" id="top">
   <div class="wrap">
-    <span class="badge">2.0 正式版</span>
-    <h1>陪你畫畫的<br><span class="hl">SAI2 桌面小夥伴</span></h1>
-    <p class="lead">DrawCompanion 會在 PaintTool SAI2 旁邊安靜地陪著你：自動記錄每張作品畫了多久、每天排好練習任務，速寫和臨摹的參考圖用小窗開著，不占你的畫布。</p>
+    <span class="badge">PaintTool SAI2 擴充工具</span>
+    <h1>SAI2 缺的功能，<br><span class="hl">這裡幫你補上</span></h1>
+    <p class="lead">液化筆刷、圖層效果、調整圖層、逐格動畫、步驟紀錄、自動動作，直接加進 SAI2 的選單和面板裡用。縮時錄影和 CSP／Photoshop／Procreate 筆刷匯入免費。</p>
     <div class="cta">
       <a class="btn primary" href="https://github.com/straydog3301/SAI2_DrawCompanion/releases/latest/download/DrawCompanion2.zip">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
-        下載 2.0（zip）
+        免費下載（zip）
       </a>
-      <a class="btn ghost" href="#start">怎麼開始</a>
+      <a class="btn ghost" href="https://drawmate.gumroad.com/l/drawcompanion-14day" rel="noopener">領 14 天免費試用</a>
     </div>
-    <p class="note">Windows 10／11 · 免安裝，解壓縮就能用 · 之後在程式裡一鍵更新</p>
-    <div class="hero-shot">
-      <img src="img/hero.webp" width="1800" height="1100" alt="畫布旁邊的桌面寵物「墨墨」、對話泡泡與快捷面板：今日進度、每日任務、最近開啟的作品縮圖與快捷按鈕">
+    <p class="note">進階功能可<b>免費試用 14 天、不用綁卡</b> · 需要正版 SAI2（2026 版） · Windows 10／11 免安裝</p>
+
+    <!-- 示範動圖：把 .media 裡的 <svg> 換成
+         <video src="img/demo-liquify.mp4" autoplay muted loop playsinline></video>
+         或 <img src="img/demo-liquify.webp" alt="…">（建議 16:10、5～8 秒循環） -->
+    <h2 class="demos-title">進階模組 6 大功能<span class="tag pro">試用 14 天</span></h2>
+    <div class="demos three">
+      <div class="demo">
+        <div class="media"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12c3-5 6 5 9 0s5-4 7-2"/><path d="M4 17c3-3 6 3 9 0s5-2 7-1"/><path d="M4 7c3-3 6 3 9 0s5-2 7-1"/></svg></div>
+        <div class="body">
+          <h3>液化筆刷</h3>
+          <p>推移、旋轉、縮攏、膨脹，可以跟筆壓。修臉型、調姿勢不用再匯出到別的軟體，一筆一次 Ctrl+Z。</p>
+        </div>
+      </div>
+      <div class="demo">
+        <div class="media"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="13" height="13" rx="2" opacity=".45"/><rect x="4" y="4" width="13" height="13" rx="2"/><path d="M10.5 7.5v6M7.5 10.5h6"/></svg></div>
+        <div class="body">
+          <h3>圖層效果</h3>
+          <p>投影、外光暈、內光暈、筆畫、浮雕，掛在圖層上，邊畫邊即時更新，隨時改顏色和大小。</p>
+        </div>
+      </div>
+      <div class="demo">
+        <div class="media"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" opacity=".35"/></svg></div>
+        <div class="body">
+          <h3>調整圖層</h3>
+          <p>把色彩曲線、色階、漸層對應這類調色做成一個圖層，不動到原圖，之後還能回頭改參數或關掉。</p>
+        </div>
+      </div>
+      <div class="demo">
+        <div class="media"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 5v14M16 5v14M3 9.5h5M3 14.5h5M16 9.5h5M16 14.5h5"/></svg></div>
+        <div class="body">
+          <h3>逐格動畫</h3>
+          <p>每格可以設不同停留時間，縮圖拖曳排序，直接匯出 MP4、GIF、APNG 或序列圖。</p>
+        </div>
+      </div>
+      <div class="demo">
+        <div class="media"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2" fill="currentColor"/><circle cx="4.5" cy="18" r="1.2"/></svg></div>
+        <div class="body">
+          <h3>步驟紀錄</h3>
+          <p>浮動面板列出每一步做了什麼，點一下就跳回那一步，還能拍快照，隨時回到某個狀態。</p>
+        </div>
+      </div>
+      <div class="demo">
+        <div class="media"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg></div>
+        <div class="body">
+          <h3>自動動作</h3>
+          <p>像 Photoshop 的動作：錄下濾鏡、圖層不透明度／混合模式等操作，一鍵重播到其他圖層或檔案。</p>
+        </div>
+      </div>
     </div>
 
-    <div class="pillars">
+    <h2 class="demos-title">免費就能用<span class="tag free">免費</span></h2>
+    <div class="demos">
+      <div class="demo">
+        <div class="media"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3z"/><path d="M9 9.5V12l1.8 1.2"/></svg></div>
+        <div class="body">
+          <h3>縮時錄影</h3>
+          <p>畫的時候自動錄，可以只錄畫紙，每張作品各一部影片；可以合併多段，或匯出成指定長度（例如 60 秒）直接發社群。</p>
+        </div>
+      </div>
+      <div class="demo">
+        <div class="media"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21c3 0 5-1.5 5-4a3 3 0 0 0-6 0"/><path d="M8 17 19 6a2 2 0 0 0-3-3L5 14"/></svg></div>
+        <div class="body">
+          <h3>筆刷匯入</h3>
+          <p>CLIP STUDIO PAINT（.sut／.sutg）、Photoshop（.abr）、Procreate 筆刷轉成 SAI2 筆刷，預覽後勾選匯入。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="pro">
+  <div class="wrap">
+    <div class="sec-title">
+      <h2>進階模組包含</h2>
+      <p>全部直接加進 SAI2 原本的選單、圖層面板和工具，不用切換軟體</p>
+    </div>
+    <div class="pro-grid">
+      <div class="box">
+        <h3>濾鏡</h3>
+        <ul>
+          <li>色彩曲線、色階、色彩平衡</li>
+          <li>漸層對應（附自訂漸層組）</li>
+          <li>動態模糊、放射狀模糊</li>
+          <li>色相差、雜訊、暈影、光暈</li>
+          <li>線稿抽出、高反差保留等</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>圖層</h3>
+        <ul>
+          <li>圖層效果：投影、外光暈、內光暈、筆畫、浮雕</li>
+          <li>調整圖層</li>
+          <li>圖層標示顏色</li>
+          <li>儲存／載入選取範圍</li>
+          <li>選取、拾色時忽略指定圖層</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>筆刷與上色</h3>
+        <ul>
+          <li>液化筆刷（推移、旋轉、縮攏、膨脹）</li>
+          <li>筆刷新參數：不累加、重疊不加深、水彩邊界</li>
+          <li>散布筆刷顏色抖動跟筆壓</li>
+          <li>Gamut Lock 色環</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>動畫與流程</h3>
+        <ul>
+          <li>逐格動畫：每格停留時間、縮圖排序</li>
+          <li>匯出 MP4、GIF、APNG、序列圖</li>
+          <li>步驟紀錄與自動動作</li>
+          <li>每個功能都能單獨開關、設快捷鍵</li>
+        </ul>
+      </div>
+    </div>
+    <p class="free-line"><b>不買也能用：</b>縮時錄影、筆刷管理與匯入其他軟體筆刷、SAI2 介面主題、二值化／色調分離／像素化濾鏡，以及下方整套畫圖小幫手，全部免費。</p>
+
+    <div class="offer">
+      <div class="card main">
+        <h3>先免費試用 14 天</h3>
+        <p>到 Gumroad 免費領試用碼（$0、不用綁卡），貼到 App 的「模組」頁，14 天內全部進階功能都能用。</p>
+        <a class="btn primary" href="https://drawmate.gumroad.com/l/drawcompanion-14day" rel="noopener">免費領試用碼</a>
+      </div>
+      <div class="card">
+        <h3>喜歡再買，一次永久使用</h3>
+        <p class="price-tag"><span id="price">NT$ 300</span><small>一次購買</small></p>
+        <ul>
+          <li>一次購買，不是訂閱</li>
+          <li>換電腦、重灌用同一組重新啟用</li>
+          <li>支援信用卡、PayPal 與台灣在地付款</li>
+        </ul>
+        <a class="btn ghost" href="buy.html">看價格與購買</a>
+      </div>
+    </div>
+    <p class="req-line"><b>需要正版 PaintTool SAI Ver.2（2026 版）</b>：目前支援 2026.10.19、2026.11.20 與 2026.11.29；SAI2 更新後，DrawCompanion 會盡快跟上，授權不會因此失效。</p>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="sec-title">
+      <h2>還附贈：免費的畫圖小幫手</h2>
+      <p>不買模組也能用。開著就自動記錄畫了多久，每天排好練習，參考圖用小窗開著、不占畫布</p>
+    </div>
+    <div class="hero-shot" style="margin-top:0">
+      <img src="img/hero.webp" width="1800" height="1100" loading="lazy" alt="畫布旁邊的桌面寵物「墨墨」、對話泡泡與快捷面板：今日進度、每日任務、最近開啟的作品縮圖與快捷按鈕">
+    </div>
+    <div class="pillars" style="margin-bottom:8px">
       <div class="pillar">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></div>
         <h3>開著就會記錄</h3>
@@ -70,38 +219,6 @@
         <h3>不占你的畫面</h3>
         <p>平常只有一隻小寵物；參考圖是可以穿透滑鼠的小窗，單螢幕也能一邊看一邊畫。</p>
       </div>
-    </div>
-
-    <div class="sec-title" style="margin-top:72px">
-      <h2>2.0 新增</h2>
-      <p>從 1.x 全新改寫，這些是以前沒有的</p>
-    </div>
-    <div class="pillars">
-      <div class="pillar">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M8 7h8M8 11h6"/></svg></div>
-        <h3>自己做課程</h3>
-        <p>寫步驟、放參考圖、訂通過標準與評分項目，用自己的作品試評、校準 AI 評分，匯出 <code>.dccourse</code> 給朋友。</p>
-      </div>
-      <div class="pillar">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20a6 6 0 0 1 12 0M14 20a4 4 0 0 1 7-2.6"/></svg></div>
-        <h3>社群課程庫</h3>
-        <p>把課程上架，也能瀏覽、一鍵加入別人分享的課程；作者可以隨時更新或下架，或用分享碼直接傳給朋友。</p>
-      </div>
-      <div class="pillar">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div>
-        <h3>自動更新</h3>
-        <p>有新版時寵物會告訴你，按「更新並重新啟動」就完成；紀錄與設定都保留，新版有問題會自動退回上一版。</p>
-      </div>
-    </div>
-  </div>
-</header>
-
-<main>
-<section id="features">
-  <div class="wrap">
-    <div class="sec-title">
-      <h2>功能一覽</h2>
-      <p>以下都是 2.0 的實際畫面（範例資料）</p>
     </div>
 
     <div class="feature">
@@ -213,34 +330,6 @@
   </div>
 </section>
 
-<section id="pro">
-  <div class="wrap">
-    <div class="sec-title">
-      <h2>進階模組</h2>
-      <p>在 SAI2 裡直接用的濾鏡與圖層功能，一次購買授權即可使用</p>
-    </div>
-    <div class="req">
-      <div class="box">
-        <h3>包含</h3>
-        <ul>
-          <li>濾鏡：色彩曲線、色階、色彩平衡、漸層對應、動態／放射狀模糊、色相差、雜訊、線稿抽出、暈影、光暈、高反差保留等</li>
-          <li>圖層效果、調整圖層、圖層標示顏色</li>
-          <li>逐格動畫、步驟紀錄與自動動作、液化筆刷</li>
-        </ul>
-      </div>
-      <div class="box">
-        <h3>怎麼用</h3>
-        <ul>
-          <li>在 Gumroad 購買一次，授權碼會寄到你的信箱</li>
-          <li>貼到 App 的「模組」頁啟用；綁定你的 SAI 授權，重灌後用同一組重新啟用</li>
-          <li>二值化、色調分離、像素化維持免費。需要正版 PaintTool SAI Ver.2（2026 版）</li>
-        </ul>
-        <p style="margin:14px 0 0"><a class="btn primary small" href="buy.html">購買授權</a></p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section id="start">
   <div class="wrap">
     <div class="sec-title">
@@ -287,7 +376,7 @@
       <div class="smart-grid">
         <div class="why">
           <h4>為什麼會出現</h4>
-          <p>這個視窗（顏色會跟著你的 Windows 主題色）是 Windows 內建的 Microsoft Defender SmartScreen。它會擋下「下載人數還不多、而且沒有數位簽章」的程式。DrawCompanion 是個人開發的免費工具，沒有購買每年數百美元的程式碼簽章憑證，下載的人也還不多，所以 Windows 還「不認識」它。這不是偵測到病毒，視窗裡也沒有說找到任何威脅。</p>
+          <p>這個視窗（顏色會跟著你的 Windows 主題色）是 Windows 內建的 Microsoft Defender SmartScreen。它會擋下「下載人數還不多、而且沒有數位簽章」的程式。DrawCompanion 是個人開發的工具，沒有購買每年數百美元的程式碼簽章憑證，下載的人也還不多，所以 Windows 還「不認識」它。這不是偵測到病毒，視窗裡也沒有說找到任何威脅。</p>
           <h4>為什麼可以放心</h4>
           <ul>
             <li>下載檔放在 <a href="https://github.com/straydog3301/SAI2_DrawCompanion/releases">GitHub Releases</a>；程式內建的自動更新會驗證開發者的數位簽章，檔案被換掉就不會安裝</li>
@@ -327,7 +416,16 @@
     <p class="update-how">更新方式：程式會自動檢查新版，在「設定 › 一般 › 更新」按「更新並重新啟動」即可。還在用測試版（beta）的話，請手動下載 <code>DrawCompanion2.zip</code> 一次，解壓縮到原本的資料夾覆蓋舊檔；紀錄與設定都會保留。</p>
 
     <details class="rel" open>
-      <summary><span class="ver">v2.5.3</span><span class="tag">目前版本</span><span class="date">2026-11-25</span></summary>
+      <summary><span class="ver">v2.5.4</span><span class="tag">目前版本</span><span class="date">2026-11-29</span></summary>
+      <p class="lead2">支援 SAI2 2026.11.29 新版。</p>
+      <h4>新功能</h4>
+      <ul>
+        <li><b>支援 SAI2 2026.11.29</b>：濾鏡、圖層效果、調整圖層、筆刷參數、液化、動畫等模組功能與授權都支援新版，2026.10.19、2026.11.20 也能繼續用</li>
+      </ul>
+    </details>
+
+    <details class="rel">
+      <summary><span class="ver">v2.5.3</span><span class="date">2026-11-25</span></summary>
       <p class="lead2">修正 SAI2 2026.11.20 的圖層效果與大圖動畫匯出被裁切。</p>
       <h4>修正</h4>
       <ul>
@@ -369,6 +467,8 @@
       </ul>
     </details>
 
+    <details class="older">
+      <summary>顯示更早的版本</summary>
     <details class="rel">
       <summary><span class="ver">v2.5.0</span><span class="date">2026-11-19</span></summary>
       <p class="lead2">筆刷頁與匯入其他軟體筆刷、寵物沿著視窗邊走與爬牆、規則離開提醒與進階設定。</p>
@@ -623,6 +723,7 @@
         <li>第一個 2.0 測試版：桌面寵物與快捷面板、參考小窗、每日任務與課程、成長、作品、縮時錄影、客製化</li>
       </ul>
     </details>
+    </details>
   </div>
 </section>
 
@@ -654,7 +755,6 @@
           <span>哪裡看不懂</span>
           <span>希望加入的功能</span>
         </div>
-        <p style="margin-top:18px;font-size:14px">不再提供：筆刷工坊與液化（新版 SAI2 已內建素材登錄與網格變形）。介面目前只有繁體中文。</p>
       </div>
     </div>
   </div>
@@ -663,6 +763,18 @@
 <section id="faq">
   <div class="wrap faq">
     <div class="sec-title"><h2>常見問題</h2></div>
+    <details>
+      <summary>進階模組要怎麼試用？要付錢嗎？</summary>
+      <p>先下載並開啟 DrawCompanion，再到 <a href="https://drawmate.gumroad.com/l/drawcompanion-14day" rel="noopener">Gumroad 免費領試用碼</a>（$0，不用綁卡），貼到 App 的「模組」頁按「啟用」、重新啟動 SAI2 即可。從第一次啟用起 14 天內全部進階功能都能用，每份 SAI 授權可以試用一次。喜歡再到<a href="buy.html">購買頁</a>買正式授權。</p>
+    </details>
+    <details>
+      <summary>進階模組需要哪個版本的 SAI2？</summary>
+      <p>需要正版 PaintTool SAI Ver.2 的 2026 版（目前支援 2026.10.19、2026.11.20 與 2026.11.29），授權綁定你的 SAI 授權證書。舊版 SAI2 或 SAI1 無法使用進階模組，但畫圖小幫手、筆刷匯入等免費功能不受影響。SAI2 推出新版時，還沒支援的版本不會讓授權失效，等 DrawCompanion 更新後就能繼續用。</p>
+    </details>
+    <details>
+      <summary>用了圖層效果的作品，給沒裝模組的人打開會壞掉嗎？</summary>
+      <p>不會壞檔。模組不會修改你的作品檔格式，沒裝模組的 SAI2 也能正常開啟，只是看不到模組加上的效果。需要分享給別人時，建議先合併圖層或匯出成 PNG。</p>
+    </details>
     <details>
       <summary>可以用 Photoshop 或 Clip Studio Paint 嗎？</summary>
       <p>可以（2.2 起）。在「設定 › 一般 › 繪圖軟體」切換後，動筆時間、每日打卡、作品紀錄與畫布截圖都跟著那個軟體。Photoshop 的截圖需要畫面沒被其他視窗擋住；Clip Studio Paint 開好幾張畫布時以最後開啟的那張為準，截圖是最後一次存檔的樣子，未存檔的新畫布不會記錄。縮時錄影與模組目前只支援 SAI2。</p>
@@ -710,5 +822,11 @@
     <p>PaintTool SAI 是 SYSTEMAX 的產品；本工具為個人開發的非官方輔助程式。</p>
   </div>
 </footer>
+<script>
+fetch("https://lmegfdmegznkiqerhght.supabase.co/functions/v1/shop/info").then(function (r) { return r.json(); }).then(function (d) {
+  if (d && d.ok && d.price) document.getElementById("price").textContent = "NT$ " + Number(d.price).toLocaleString("zh-TW");
+}).catch(function () {});
+</script>
+<script src="stats.js" defer></script>
 </body>
 </html>

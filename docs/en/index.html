@@ -3,11 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DrawCompanion 2.0 — a desktop companion for PaintTool SAI2</title>
-<meta name="description" content="A desktop companion for PaintTool SAI2: tracks your drawing time automatically, plans daily practice, and keeps gesture-drawing and study references in a small window that stays out of your canvas.">
-<meta property="og:title" content="DrawCompanion 2.0">
-<meta property="og:description" content="A desktop companion for SAI2: automatic time tracking, daily practice, and reference windows that stay out of your way.">
-<meta property="og:image" content="https://straydog3301.github.io/SAI2_DrawCompanion/img/hero.webp">
+<title>DrawCompanion: Liquify, layer effects and brush import for SAI2</title>
+<meta name="description" content="Add-on for PaintTool SAI2: Liquify brush, layer effects, adjustment layers, frame-by-frame animation, history panel and actions, right inside SAI2. Timelapse recording and CSP / Photoshop / Procreate brush import are free. 14-day free trial.">
+<meta property="og:title" content="DrawCompanion: the features SAI2 is missing">
+<meta property="og:description" content="Liquify, layer effects, adjustment layers, animation, history and actions inside SAI2. Free timelapse and brush import, 14-day free trial.">
+<meta property="og:image" content="https://straydog3301.github.io/SAI2_DrawCompanion/img/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="zh-Hant" href="https://straydog3301.github.io/SAI2_DrawCompanion/">
 <link rel="alternate" hreflang="en" href="https://straydog3301.github.io/SAI2_DrawCompanion/en/">
 <link rel="alternate" hreflang="ja" href="https://straydog3301.github.io/SAI2_DrawCompanion/ja/">
@@ -17,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../site.css?v=20261126c">
 </head>
 <body>
 
@@ -25,7 +28,8 @@
   <div class="wrap">
     <a class="brand" href="#top"><picture><source srcset="../img/logo-dark.png" media="(prefers-color-scheme: light)"><img src="../img/logo-light.png" alt="" width="32" height="32"></picture>DrawCompanion</a>
     <div class="links">
-      <a href="#features">Features</a>
+      <a href="#pro">Pro features</a>
+      <a href="#features">Companion</a>
       <a href="#start">Get started</a>
       <a href="#updates">Updates</a>
       <a href="#faq">FAQ</a>
@@ -38,22 +42,129 @@
 
 <header class="hero" id="top">
   <div class="wrap">
-    <span class="badge">Version 2.0</span>
-    <h1>A desktop companion<br><span class="hl">that draws alongside you</span></h1>
-    <p class="lead">DrawCompanion sits quietly next to PaintTool SAI2. It records how long you spend on each piece, plans your daily practice, and keeps gesture-drawing and study references in a small window that never covers your canvas.</p>
+    <span class="badge">Add-on for PaintTool SAI2</span>
+    <h1>The features SAI2 is missing,<br><span class="hl">added right inside SAI2</span></h1>
+    <p class="lead">Liquify, layer effects, adjustment layers, frame-by-frame animation, history and actions, built into SAI2's own menus and panels. Timelapse recording and CSP / Photoshop / Procreate brush import are free.</p>
     <div class="cta">
       <a class="btn primary" href="https://github.com/straydog3301/SAI2_DrawCompanion/releases/latest/download/DrawCompanion2.zip">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
-        Download 2.0 (zip)
+        Free download (zip)
       </a>
-      <a class="btn ghost" href="#start">How to start</a>
+      <a class="btn ghost" href="https://drawmate.gumroad.com/l/drawcompanion-14day" rel="noopener">Get a 14-day free trial</a>
     </div>
-    <p class="note">Windows 10 / 11 · No installer, just unzip · One-click updates from inside the app</p>
-    <div class="hero-shot">
-      <img src="../img/hero.webp" width="1800" height="1100" alt="Momo the desktop pet next to the canvas, with a speech bubble and the quick panel: today's progress, daily tasks, recent artwork thumbnails and shortcut buttons">
+    <p class="note">Pro Modules: <b>14-day free trial, no card needed</b> · Requires licensed SAI2 (2026 build) · Windows 10 / 11, no installer</p>
+
+    <!-- Demo clips: replace the <svg> inside .media with
+         <video src="../img/demo-liquify.mp4" autoplay muted loop playsinline></video> -->
+    <h2 class="demos-title">6 Pro features<span class="tag pro">14-day trial</span></h2>
+    <div class="demos three">
+      <div class="demo">
+        <div class="media"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12c3-5 6 5 9 0s5-4 7-2"/><path d="M4 17c3-3 6 3 9 0s5-2 7-1"/><path d="M4 7c3-3 6 3 9 0s5-2 7-1"/></svg></div>
+        <div class="body"><h3>Liquify brush</h3><p>Push, twirl, pinch and bloat, with pen pressure. Fix a face or a pose without leaving SAI2; each stroke is one Ctrl+Z.</p></div>
+      </div>
+      <div class="demo">
+        <div class="media"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="13" height="13" rx="2" opacity=".45"/><rect x="4" y="4" width="13" height="13" rx="2"/><path d="M10.5 7.5v6M7.5 10.5h6"/></svg></div>
+        <div class="body"><h3>Layer effects</h3><p>Drop shadow, outer glow, inner glow, stroke and emboss on any layer, updating live as you draw.</p></div>
+      </div>
+      <div class="demo">
+        <div class="media"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" opacity=".35"/></svg></div>
+        <div class="body"><h3>Adjustment layers</h3><p>Turn Curves, Levels, Gradient Map and other color adjustments into a layer. Your painting stays untouched, and you can tweak or hide it later.</p></div>
+      </div>
+      <div class="demo">
+        <div class="media"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 5v14M16 5v14M3 9.5h5M3 14.5h5M16 9.5h5M16 14.5h5"/></svg></div>
+        <div class="body"><h3>Frame-by-frame animation</h3><p>Per-frame timing, drag-to-reorder thumbnails, and export to MP4, GIF, APNG or image sequences.</p></div>
+      </div>
+      <div class="demo">
+        <div class="media"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2" fill="currentColor"/><circle cx="4.5" cy="18" r="1.2"/></svg></div>
+        <div class="body"><h3>History panel</h3><p>A floating panel lists every step you took. Click to jump back to any step, or take snapshots to return to later.</p></div>
+      </div>
+      <div class="demo">
+        <div class="media"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg></div>
+        <div class="body"><h3>Actions</h3><p>Like Photoshop actions: record filters, layer opacity / blend mode and more, then replay them on other layers or files in one click.</p></div>
+      </div>
     </div>
 
-    <div class="pillars">
+    <h2 class="demos-title">Free for everyone<span class="tag free">Free</span></h2>
+    <div class="demos">
+      <div class="demo">
+        <div class="media"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3z"/><path d="M9 9.5V12l1.8 1.2"/></svg></div>
+        <div class="body"><h3>Timelapse recording</h3><p>Records automatically while you draw, canvas only if you like, one video per artwork. Merge clips or export to a set length (say 60 seconds) ready for social media.</p></div>
+      </div>
+      <div class="demo">
+        <div class="media"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21c3 0 5-1.5 5-4a3 3 0 0 0-6 0"/><path d="M8 17 19 6a2 2 0 0 0-3-3L5 14"/></svg></div>
+        <div class="body"><h3>Brush import</h3><p>Convert CLIP STUDIO PAINT (.sut / .sutg), Photoshop (.abr) and Procreate brushes into SAI2 brushes, with a preview before importing.</p></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="pro">
+  <div class="wrap">
+    <div class="sec-title">
+      <h2>Everything in the Pro Modules</h2>
+      <p>All of it is added to SAI2's own menus, layer panel and tools. No switching apps</p>
+    </div>
+    <div class="pro-grid">
+      <div class="box"><h3>Filters</h3><ul>
+        <li>Curves, Levels, Color Balance</li>
+        <li>Gradient Map (with custom gradient sets)</li>
+        <li>Motion blur, radial blur</li>
+        <li>Chromatic aberration, noise, vignette, glow</li>
+        <li>Line extraction, high pass and more</li>
+      </ul></div>
+      <div class="box"><h3>Layers</h3><ul>
+        <li>Layer effects: drop shadow, outer / inner glow, stroke, emboss</li>
+        <li>Adjustment layers</li>
+        <li>Layer color labels</li>
+        <li>Save / load selections</li>
+        <li>Ignore chosen layers when selecting or picking colors</li>
+      </ul></div>
+      <div class="box"><h3>Brushes &amp; color</h3><ul>
+        <li>Liquify brush (push, twirl, pinch, bloat)</li>
+        <li>New brush options: no build-up, watercolor edge</li>
+        <li>Scatter color jitter follows pen pressure</li>
+        <li>Gamut Lock color wheel</li>
+      </ul></div>
+      <div class="box"><h3>Animation &amp; workflow</h3><ul>
+        <li>Frame-by-frame animation with per-frame timing</li>
+        <li>Export MP4, GIF, APNG, image sequences</li>
+        <li>History panel and actions</li>
+        <li>Every feature can be toggled and given a shortcut</li>
+      </ul></div>
+    </div>
+    <p class="free-line"><b>Free without a license:</b> timelapse recording, brush management and import from other apps, SAI2 interface themes, Threshold / Posterize / Pixelate, plus the whole drawing companion below.</p>
+
+    <div class="offer">
+      <div class="card main">
+        <h3>Try it free for 14 days</h3>
+        <p>Get a free trial key on Gumroad ($0, no card needed), paste it on the app's "Mods" page, and use every Pro feature for 14 days.</p>
+        <a class="btn primary" href="https://drawmate.gumroad.com/l/drawcompanion-14day" rel="noopener">Get a free trial key</a>
+      </div>
+      <div class="card">
+        <h3>Like it? Buy once, keep it</h3>
+        <ul>
+          <li>One-time purchase, not a subscription</li>
+          <li>Re-activate with the same key on a new PC</li>
+          <li>Card or PayPal via Gumroad</li>
+        </ul>
+        <a class="btn ghost" href="buy.html">See price &amp; buy</a>
+      </div>
+    </div>
+    <p class="req-line"><b>Requires a licensed PaintTool SAI Ver.2 (2026 build)</b>: currently supports 2026.10.19, 2026.11.20 and 2026.11.29. When SAI2 updates, DrawCompanion follows quickly and your license stays valid.</p>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="sec-title">
+      <h2>Bonus: a free drawing companion</h2>
+      <p>No license needed. Tracks how long you draw, plans daily practice, and keeps references in a small window off your canvas. Screens below use the Chinese interface; the app also comes in English and Japanese.</p>
+    </div>
+    <div class="hero-shot" style="margin-top:0">
+      <img src="../img/hero.webp" width="1800" height="1100" loading="lazy" alt="Momo the desktop pet next to the canvas, with a speech bubble and the quick panel: today's progress, daily tasks, recent artwork thumbnails and shortcut buttons">
+    </div>
+    <div class="pillars" style="margin-bottom:8px">
       <div class="pillar">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></div>
         <h3>Tracks time on its own</h3>
@@ -69,38 +180,6 @@
         <h3>Stays out of your way</h3>
         <p>Most of the time it's just a small pet. References open in a click-through window, so you can look and draw even on a single monitor.</p>
       </div>
-    </div>
-
-    <div class="sec-title" style="margin-top:72px">
-      <h2>New in 2.0</h2>
-      <p>Rewritten from 1.x. None of this existed before.</p>
-    </div>
-    <div class="pillars">
-      <div class="pillar">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M8 7h8M8 11h6"/></svg></div>
-        <h3>Make your own courses</h3>
-        <p>Write steps, add reference images, set pass criteria and scoring, calibrate the AI review against your own work, and export a <code>.dccourse</code> for friends.</p>
-      </div>
-      <div class="pillar">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20a6 6 0 0 1 12 0M14 20a4 4 0 0 1 7-2.6"/></svg></div>
-        <h3>Community Course Library</h3>
-        <p>Publish your courses, or browse and add other people's with one click. Authors can update or unpublish anytime, or send a share code directly.</p>
-      </div>
-      <div class="pillar">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div>
-        <h3>Automatic updates</h3>
-        <p>Your pet tells you when a new version is out. Click "Update and restart" and you're done. Records and settings are kept, and a broken update rolls back automatically.</p>
-      </div>
-    </div>
-  </div>
-</header>
-
-<main>
-<section id="features">
-  <div class="wrap">
-    <div class="sec-title">
-      <h2>Features</h2>
-      <p>Real 2.0 screens with sample data, shown with the Chinese interface. The app itself also comes in English and Japanese.</p>
     </div>
 
     <div class="feature">
@@ -212,34 +291,6 @@
   </div>
 </section>
 
-<section id="pro">
-  <div class="wrap">
-    <div class="sec-title">
-      <h2>Pro Modules</h2>
-      <p>Extra filters and layer features inside SAI2, unlocked with a one-time license</p>
-    </div>
-    <div class="req">
-      <div class="box">
-        <h3>What you get</h3>
-        <ul>
-          <li>Filters: Curves, Levels, Color Balance, Gradient Map, Motion / Radial Blur, Chromatic Aberration, Noise, Line Extraction, Vignette, Glow, High Pass and more</li>
-          <li>Layer effects, adjustment layers and layer color labels</li>
-          <li>Frame-by-frame animation, action recording and automation, Liquify brush</li>
-        </ul>
-      </div>
-      <div class="box">
-        <h3>How it works</h3>
-        <ul>
-          <li>Buy once on Gumroad and get a license key by email</li>
-          <li>Paste it on the app's "Mods" page; it's tied to your SAI license and can be re-activated after a reinstall</li>
-          <li>Threshold, Posterize and Pixelate stay free. Requires a licensed PaintTool SAI Ver.2 (2026 build)</li>
-        </ul>
-        <p style="margin:14px 0 0"><a class="btn primary small" href="buy.html">Buy a license</a></p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section id="start">
   <div class="wrap">
     <div class="sec-title">
@@ -330,7 +381,16 @@
     <p class="update-how">The app checks for updates on its own. Go to "Settings › General › Updates" and click "Update and restart". Records and settings are kept.</p>
 
     <details class="rel" open>
-      <summary><span class="ver">v2.5.3</span><span class="tag">Current</span><span class="date">2026-11-25</span></summary>
+      <summary><span class="ver">v2.5.4</span><span class="tag">Current</span><span class="date">2026-11-29</span></summary>
+      <p class="lead2">Adds support for SAI2 2026.11.29.</p>
+      <h4>New</h4>
+      <ul>
+        <li><b>Supports SAI2 2026.11.29</b>: filters, layer effects, adjustment layers, brush settings, liquify, animation and licensing all work on the new build; 2026.10.19 and 2026.11.20 keep working</li>
+      </ul>
+    </details>
+
+    <details class="rel">
+      <summary><span class="ver">v2.5.3</span><span class="date">2026-11-25</span></summary>
       <p class="lead2">Fixes layer effects on SAI2 2026.11.20 and cropped animation exports of large canvases.</p>
       <h4>Fixed</h4>
       <ul>
@@ -372,6 +432,8 @@
       </ul>
     </details>
 
+    <details class="older">
+      <summary>Show older versions</summary>
     <details class="rel">
       <summary><span class="ver">v2.5.0</span><span class="date">2026-11-19</span></summary>
       <p class="lead2">A brush page with brush import from other apps, a pet that walks along window edges and climbs walls, and "away too long" reminders with advanced rule settings.</p>
@@ -508,6 +570,7 @@
         <li><b>Folder version</b>: unzip and run, faster startup; updates replace the whole folder and keep the previous version for rollback</li>
       </ul>
     </details>
+    </details>
   </div>
 </section>
 
@@ -547,6 +610,18 @@
 <section id="faq">
   <div class="wrap faq">
     <div class="sec-title"><h2>FAQ</h2></div>
+    <details>
+      <summary>How do I try the Pro Modules? Do I have to pay?</summary>
+      <p>Download and open DrawCompanion, then <a href="https://drawmate.gumroad.com/l/drawcompanion-14day" rel="noopener">get a free trial key on Gumroad</a> ($0, no card needed). Paste it on the app's "Mods" page, click "Activate" and restart SAI2. Every Pro feature works for 14 days from the first activation, one trial per SAI license. If you like it, buy a full license on the <a href="buy.html">purchase page</a>.</p>
+    </details>
+    <details>
+      <summary>Which version of SAI2 do the Pro Modules need?</summary>
+      <p>A licensed PaintTool SAI Ver.2, 2026 build (currently 2026.10.19, 2026.11.20 and 2026.11.29); the license is tied to your SAI license certificate. Older SAI2 builds and SAI1 can't use the Pro Modules, but the free features such as the drawing companion and brush import still work. When a new SAI2 build comes out, your license stays valid until DrawCompanion adds support.</p>
+    </details>
+    <details>
+      <summary>Will files that use layer effects break for people without the modules?</summary>
+      <p>No. The modules don't change your file format, so SAI2 without the modules opens the file normally; it just won't show the added effects. When sharing with others, merge the layers or export a PNG first.</p>
+    </details>
     <details>
       <summary>Is the app available in English?</summary>
       <p>Yes. The app and the menus and dialogs it adds to SAI2 are available in English, Japanese and Traditional Chinese. It follows your Windows language by default; you can change it under Settings › General › Language (takes effect after a restart).</p>
@@ -594,5 +669,6 @@
     <p>PaintTool SAI is a product of SYSTEMAX. DrawCompanion is an unofficial tool made by an independent developer.</p>
   </div>
 </footer>
+<script src="../stats.js" defer></script>
 </body>
 </html>

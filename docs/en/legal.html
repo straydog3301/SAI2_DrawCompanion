@@ -94,6 +94,7 @@
     <table>
       <tr><th>When you buy</th><td>Purchases happen on Gumroad, which shares your email, country, order number, amount and payment result with us. Card details are handled by Gumroad and its payment processors; we never see or store them. See <a href="https://gumroad.com/privacy" rel="noopener">Gumroad's Privacy Policy</a> for how Gumroad handles your data.</td></tr>
       <tr><th>When you activate</th><td>The app sends your license key to our server, which asks Gumroad whether it's valid and not refunded. We store: a hash of the license key, the Gumroad order ID, a hash of your SAI license number (the number can't be recovered from it), activation time and result, and a salted hash of your IP address (used only to limit rapid repeated attempts). We never receive or store your SAI license number, the plain license key or your IP address itself.</td></tr>
+      <tr><th>When you browse this site</th><td>Anonymous traffic statistics: which page you opened, whether you clicked download, free trial or checkout, which site or <code>?ref=</code> link brought you here, and when. We use this to see whether the website and our posts are working. We don't store IP addresses, set cookies or link these records to you; to count unique visitors per day we compute a hash of IP + browser information + date that changes daily and can't be reversed.</td></tr>
       <tr><th>When you contact us</th><td>The content of your email and your email address.</td></tr>
     </table>
 
@@ -102,19 +103,20 @@
       <li>To complete purchases, help you recover license keys and handle refunds.</li>
       <li>To verify licenses and prevent abuse.</li>
       <li>To answer support requests and keep transaction records as required by law.</li>
+      <li>To understand website traffic and how well our posts work (anonymous statistics).</li>
     </ul>
     <p>We don't use your data for marketing, and we don't sell or share it with third parties, except the service providers needed to run transactions listed below.</p>
 
     <h3>Service providers</h3>
     <ul>
       <li><strong>Gumroad</strong>: sales, payment, delivering license keys and receipts, and verifying license keys.</li>
-      <li><strong>Supabase</strong>: stores license and activation records; servers in Singapore.</li>
+      <li><strong>Supabase</strong>: stores license and activation records and anonymous traffic statistics; servers in Singapore.</li>
       <li><strong>Google (Gmail)</strong>: support email.</li>
       <li><strong>GitHub Pages, Google Fonts</strong>: host this website and its fonts, and receive connection details such as your IP address when you visit.</li>
     </ul>
 
     <h3>Cookies</h3>
-    <p>This website uses no cookies, ads or analytics trackers. When you click "Buy on Gumroad" you go to Gumroad's site, where Gumroad's cookie policy applies.</p>
+    <p>This website uses no cookies, ads or third-party analytics, only the self-hosted anonymous statistics described above. To carry the referring link to other pages in the same visit, the referral tag is kept in your browser tab's sessionStorage and cleared when you close the tab. When you click "Buy on Gumroad" you go to Gumroad's site, where Gumroad's cookie policy applies.</p>
 
     <h3>Retention</h3>
     <p>Order records are kept for 5 years for tax, accounting and dispute purposes. License and activation records are kept while the license is valid, so you can re-activate.</p>
