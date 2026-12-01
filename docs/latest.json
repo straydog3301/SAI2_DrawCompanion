@@ -1,12 +1,12 @@
 {
   "format": 1,
   "payload": {
-    "version": "2.5.4",
-    "published": "2026-11-29T11:38:02+00:00",
-    "notes": "新功能\n- 支援 SAI2 Ver.2 Alpha 2026.11.29：模組功能（濾鏡、圖層效果、調整圖層、筆刷參數、液化、動畫等）與授權都支援新版；2026.10.19、2026.11.20 也能繼續用",
-    "url": "https://github.com/straydog3301/SAI2_DrawCompanion/releases/download/v2.5.4/DrawCompanion2.zip",
-    "sha256": "4e7977910aedd103f59f3c1a88f23c2fbea3ce718558a0b4abb4d89417604cfb",
-    "size": 41078747
+    "version": "2.5.5",
+    "published": "2026-12-01T15:34:01+00:00",
+    "notes": "新功能\n- 支援 SAI2 Ver.2 Alpha 2026.12.01：模組功能（濾鏡、圖層效果、調整圖層、筆刷參數、液化、動畫等）與授權都支援新版；2026.10.19、2026.11.20、2026.11.29 也能繼續用\n- 圖層構圖（僅 SAI2 2026 版）：像 CSP 的圖層構圖，SAI2「視窗」選單多一個「圖層構圖」浮動面板。把所有圖層的顯示 / 隱藏、不透明度、混合模式存成有名字的構圖，點一下就切換，可以更新、改名、排序、刪除；不透明度與混合模式的變更可以用 Ctrl+Z 還原，面板的「復原」可整組還原上次切換前的狀態。構圖依檔案路徑記住，文件要存過檔才會保留",
+    "url": "https://github.com/straydog3301/SAI2_DrawCompanion/releases/download/v2.5.5/DrawCompanion2.zip",
+    "sha256": "e090e032a73fb171a6142c00b5f451991ee78ee2701082b5aed74a31c4e985a0",
+    "size": 41094256
   },
-  "signature": "31cb123a11761fb7f84f285977799192da3fa594bcad6ea7c34172f7ddbc5d5963b534dfdaa335e9451d802e9877a7b6f66b3eded0c2b6b2b315455f8b65320f"
+  "signature": "1c1bb0a600798086747fa40f3993cd4869c2557d316e7313c04aa4121e6d2a69d82c05438ee8210e884efb355ef71a0a247cf6ef6e45a85456d3a608e8432b0d"
 }
