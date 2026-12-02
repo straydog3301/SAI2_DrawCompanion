@@ -417,7 +417,19 @@
     <p class="update-how">更新方式：程式會自動檢查新版，在「設定 › 一般 › 更新」按「更新並重新啟動」即可。還在用測試版（beta）的話，請手動下載 <code>DrawCompanion2.zip</code> 一次，解壓縮到原本的資料夾覆蓋舊檔；紀錄與設定都會保留。</p>
 
     <details class="rel" open>
-      <summary><span class="ver">v2.5.5</span><span class="tag">目前版本</span><span class="date">2026-12-01</span></summary>
+      <summary><span class="ver">v2.5.6</span><span class="tag">目前版本</span><span class="date">2026-12-02</span></summary>
+      <p class="lead2">自動動作大幅強化：批次處理、存檔 / 開檔、迴圈，畫布大小等參數也能記錄與修改。</p>
+      <h4>自動動作</h4>
+      <ul>
+        <li><b>批次處理</b>：動作右鍵「批次處理...」，選資料夾（可含子資料夾）與檔案類型，逐檔開啟 → 播放動作 → 另存（路徑可用變數）→ 關閉；出錯時可停止或記下來繼續，結束時列出成功 / 失敗與原因</li>
+        <li><b>新步驟</b>：存檔 / 另存新檔、開啟檔案、關閉文件、選圖層、重新命名圖層、暫停（提示後繼續 / 停止，或停下讓你操作後從下一步繼續），以及迴圈（重複 n 次，可巢狀；{i} 代表第幾次，可用在檔名與圖層名稱）</li>
+        <li><b>記錄更多參數</b>：「畫布大小」（尺寸 / 擴充兩個分頁）、「影像尺寸」、擴大 / 縮小選取、外框的參數都會記下來，清單上看得到，雙擊可在原本的對話框裡修改，播放時依目前畫布套用（一個可復原的步驟）</li>
+        <li><b>多選與剪貼簿</b>：動作與步驟可用 Shift / Ctrl 多選、Ctrl+A 全選，一起刪除、停用、移動、建立複本或匯出；Ctrl+C / Ctrl+X / Ctrl+V 複製、剪下、貼上</li>
+      </ul>
+    </details>
+
+    <details class="rel">
+      <summary><span class="ver">v2.5.5</span><span class="date">2026-12-01</span></summary>
       <p class="lead2">支援 SAI2 2026.12.01 新版，新增圖層構圖。</p>
       <h4>新功能</h4>
       <ul>

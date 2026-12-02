@@ -382,7 +382,19 @@
     <p class="update-how">The app checks for updates on its own. Go to "Settings › General › Updates" and click "Update and restart". Records and settings are kept.</p>
 
     <details class="rel" open>
-      <summary><span class="ver">v2.5.5</span><span class="tag">Current</span><span class="date">2026-12-01</span></summary>
+      <summary><span class="ver">v2.5.6</span><span class="tag">Current</span><span class="date">2026-12-02</span></summary>
+      <p class="lead2">Big upgrade to actions: batch processing, save / open steps, loops, and editable canvas size parameters.</p>
+      <h4>Actions</h4>
+      <ul>
+        <li><b>Batch processing</b>: right-click an action → “Batch...”, pick a folder (subfolders optional) and file types; each file is opened, the action is played, saved under a path template and closed. On errors you can stop or log and continue, with a success / failure report at the end</li>
+        <li><b>New steps</b>: Save / Save As, Open File, Close Document, Select Layer, Rename Layer, Pause (show a message and continue / stop, or let you work and resume at the next step), and Loops (repeat n times, nestable; {i} is the iteration number, usable in file and layer names)</li>
+        <li><b>More recorded parameters</b>: Canvas Size (both the Size and Expand tabs), Image Size, Expand / Shrink Selection and Border are recorded, shown in the list and editable in the original dialog by double-clicking; playback applies them to the current canvas as one undoable step</li>
+        <li><b>Multi-select and clipboard</b>: select actions and steps with Shift / Ctrl, Ctrl+A to select all, then delete, disable, move, duplicate or export them together; Ctrl+C / Ctrl+X / Ctrl+V to copy, cut and paste</li>
+      </ul>
+    </details>
+
+    <details class="rel">
+      <summary><span class="ver">v2.5.5</span><span class="date">2026-12-01</span></summary>
       <p class="lead2">Adds support for SAI2 2026.12.01 and layer comps.</p>
       <h4>New</h4>
       <ul>
