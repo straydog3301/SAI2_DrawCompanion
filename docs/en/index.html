@@ -382,7 +382,32 @@
     <p class="update-how">The app checks for updates on its own. Go to "Settings › General › Updates" and click "Update and restart". Records and settings are kept.</p>
 
     <details class="rel" open>
-      <summary><span class="ver">v2.5.6</span><span class="tag">Current</span><span class="date">2026-12-02</span></summary>
+      <summary><span class="ver">v2.6.0</span><span class="tag">Current</span><span class="date">2026-12-06</span></summary>
+      <p class="lead2">Adds the Pixel tools module group, flicker-free animation preview and a sharper Liquify brush.</p>
+      <h4>Pixel tools (new module group)</h4>
+      <ul>
+        <li><b>Color reduction</b>: reduce to 2–256 automatically picked colors or map to an imported palette (.gpl / .pal / .ase / .hex), with Bayer, Floyd–Steinberg or Atkinson dithering and an alpha threshold; the “Palette sets” tab picks a palette set from the Palette panel directly; also available as an adjustment layer</li>
+        <li><b>Pixel brush</b>: brush settings gain Pixel Perfect (removes the extra pixels at L-shaped corners of 1px lines), forced no anti-aliasing and Bayer halftone density (aligned to the canvas, optionally driven by pressure)</li>
+        <li><b>Smart downscale, pixel outline, speckle cleanup, offset (wrap)</b>: downscale by each cell’s most common color; hard-edged outlines (inside / outside, 4 / 8 directions, selective outline); clean up stray pixels; wrap the image around for seamless tiles. Smart downscale is also available as an adjustment layer (2–32 px cells, non-destructive)</li>
+        <li><b>Global recolor and Palette panel</b>: map colors to swatches by lightness; the floating Palette panel builds swatches from the canvas, imports / exports them, can recolor the canvas along with swatch edits, and adds shading and recolor brushes plus a check for off-palette colors</li>
+        <li><b>Pixel gradient</b>: the gradient tool can make 2–32 color bands with Bayer dithering</li>
+        <li><b>Seamless preview panel</b>: tile the canvas, the selection or one grid cell to check seams at 1× / 2× / 4×; export grid cells as PNGs or a sprite sheet</li>
+      </ul>
+      <h4>Animation</h4>
+      <ul>
+        <li><b>Flicker-free canvas preview</b>: with “Sync” on, frames are composited first and drawn straight onto the canvas (following zoom, rotation and flip), so layers are no longer toggled during playback</li>
+        <li><b>Export at 1/2, 1/4, 1/8</b>: the scale menu adds downscaling that keeps each N×N block’s most common color, turning pixel art drawn at N× back into its original pixels; works for GIF, APNG, sprite sheets and MP4</li>
+      </ul>
+      <h4>Improved</h4>
+      <ul>
+        <li><b>Sharper Liquify brush</b>: Catmull-Rom sampling without halos, and repeated pushes reuse the original image so it no longer gets blurrier stroke after stroke</li>
+        <li>Custom dialogs (color reduction, global recolor, palette, gradient map, actions and more) follow SAI2’s interface colors, including dark mode</li>
+        <li>The Modules page lists the supported SAI2 builds in one place (2026.10.19, 2026.11.20, 2026.11.29, 2026.12.01)</li>
+      </ul>
+    </details>
+
+    <details class="rel">
+      <summary><span class="ver">v2.5.6</span><span class="date">2026-12-02</span></summary>
       <p class="lead2">Big upgrade to actions: batch processing, save / open steps, loops, and editable canvas size parameters.</p>
       <h4>Actions</h4>
       <ul>
