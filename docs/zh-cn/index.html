@@ -1,0 +1,894 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DrawCompanion：帮 SAI2 补上液化、图层效果与 CSP 笔刷导入</title>
+<meta name="description" content="PaintTool SAI2 扩充工具：液化笔刷、图层效果、调整图层、逐格动画、步骤记录、自动动作，直接在 SAI2 里用；延时录制与 CSP、Photoshop、Procreate 笔刷导入免费。高级功能免费试用 14 天。">
+<meta property="og:title" content="DrawCompanion：SAI2 缺的功能，这里帮你补上">
+<meta property="og:description" content="液化笔刷、图层效果、调整图层、逐格动画、步骤记录、自动动作，直接在 SAI2 里用。延时录制与笔刷导入免费，高级功能免费试用 14 天。">
+<meta property="og:image" content="https://straydog3301.github.io/SAI2_DrawCompanion/img/og-zh.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="zh-Hant" href="https://straydog3301.github.io/SAI2_DrawCompanion/">
+<link rel="alternate" hreflang="zh-Hans" href="https://straydog3301.github.io/SAI2_DrawCompanion/zh-cn/">
+<link rel="alternate" hreflang="en" href="https://straydog3301.github.io/SAI2_DrawCompanion/en/">
+<link rel="alternate" hreflang="ja" href="https://straydog3301.github.io/SAI2_DrawCompanion/ja/">
+<link rel="alternate" hreflang="x-default" href="https://straydog3301.github.io/SAI2_DrawCompanion/en/">
+<link rel="icon" href="../img/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=20261126c">
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><picture><source srcset="../img/logo-dark.png" media="(prefers-color-scheme: light)"><img src="../img/logo-light.png" alt="" width="32" height="32"></picture>DrawCompanion</a>
+    <div class="links">
+      <a href="#pro">高级功能</a>
+      <a href="#features">画图小帮手</a>
+      <a href="#start">开始使用</a>
+      <a href="#updates">更新记录</a>
+      <a href="#feedback">反馈</a>
+      <a href="#faq">常见问题</a>
+      <a href="buy.html">购买授权</a>
+    </div>
+    <div class="lang"><a href="../" hreflang="zh-Hant">繁中</a><a href="./" hreflang="zh-Hans" aria-current="page">简中</a><a href="../en/" hreflang="en">EN</a><a href="../ja/" hreflang="ja">日本語</a></div>
+    <a class="btn primary small" href="https://github.com/straydog3301/SAI2_DrawCompanion/releases/latest/download/DrawCompanion2.zip">下载</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="badge">PaintTool SAI2 扩充工具</span>
+    <h1>SAI2 缺的功能，<br><span class="hl">这里帮你补上</span></h1>
+    <p class="lead">液化笔刷、图层效果、调整图层、逐格动画、步骤记录、自动动作，直接加进 SAI2 的菜单和面板里用。延时录制和 CSP／Photoshop／Procreate 笔刷导入免费。</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/straydog3301/SAI2_DrawCompanion/releases/latest/download/DrawCompanion2.zip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
+        免费下载（zip）
+      </a>
+      <a class="btn ghost" href="https://drawmate.gumroad.com/l/drawcompanion-14day" rel="noopener">领 14 天免费试用</a>
+    </div>
+    <p class="note">高级功能可<b>免费试用 14 天、不用绑卡</b> · 需要正版 SAI2（2026 版） · Windows 10／11 免安装</p>
+
+    <!-- 示範動圖：把 .media 裡的 <svg> 换成
+         <video src="../img/demo-liquify.mp4" autoplay muted loop playsinline></video>
+         或 <img src="../img/demo-liquify.webp" alt="…">（建议 16:10、5～8 秒循环） -->
+    <h2 class="demos-title">高级模组 6 大功能<span class="tag pro">试用 14 天</span></h2>
+    <div class="demos three">
+      <div class="demo">
+        <div class="media"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12c3-5 6 5 9 0s5-4 7-2"/><path d="M4 17c3-3 6 3 9 0s5-2 7-1"/><path d="M4 7c3-3 6 3 9 0s5-2 7-1"/></svg></div>
+        <div class="body">
+          <h3>液化笔刷</h3>
+          <p>推移、旋转、缩拢、膨胀，可以跟压感。修脸型、调姿势不用再导出到别的软件，一笔一次 Ctrl+Z。</p>
+        </div>
+      </div>
+      <div class="demo">
+        <div class="media"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="13" height="13" rx="2" opacity=".45"/><rect x="4" y="4" width="13" height="13" rx="2"/><path d="M10.5 7.5v6M7.5 10.5h6"/></svg></div>
+        <div class="body">
+          <h3>图层效果</h3>
+          <p>投影、外光晕、内光晕、笔画、浮雕，挂在图层上，边画边实时更新，随时改颜色和大小。</p>
+        </div>
+      </div>
+      <div class="demo">
+        <div class="media"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" opacity=".35"/></svg></div>
+        <div class="body">
+          <h3>调整图层</h3>
+          <p>把色彩曲线、色阶、渐变映射这类调色做成一个图层，不动到原图，之后还能回头改参数或关掉。</p>
+        </div>
+      </div>
+      <div class="demo">
+        <div class="media"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 5v14M16 5v14M3 9.5h5M3 14.5h5M16 9.5h5M16 14.5h5"/></svg></div>
+        <div class="body">
+          <h3>逐格动画</h3>
+          <p>每格可以设不同停留时间，缩略图拖动排序，直接导出 MP4、GIF、APNG 或序列图。</p>
+        </div>
+      </div>
+      <div class="demo">
+        <div class="media"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2" fill="currentColor"/><circle cx="4.5" cy="18" r="1.2"/></svg></div>
+        <div class="body">
+          <h3>步骤记录</h3>
+          <p>浮动面板列出每一步做了什麽，点一下就跳回那一步，还能拍快照，随时回到某个状态。</p>
+        </div>
+      </div>
+      <div class="demo">
+        <div class="media"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg></div>
+        <div class="body">
+          <h3>自动动作</h3>
+          <p>像 Photoshop 的动作：录下滤镜、图层不透明度／混合模式等操作，一键重播到其他图层或文件。</p>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="demos-title">免费就能用<span class="tag free">免费</span></h2>
+    <div class="demos">
+      <div class="demo">
+        <div class="media"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3z"/><path d="M9 9.5V12l1.8 1.2"/></svg></div>
+        <div class="body">
+          <h3>延时录制</h3>
+          <p>画的时候自动录，可以只录画纸，每张作品各一部视频；可以合并多段，或导出成指定长度（例如 60 秒）直接发社区。</p>
+        </div>
+      </div>
+      <div class="demo">
+        <div class="media"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21c3 0 5-1.5 5-4a3 3 0 0 0-6 0"/><path d="M8 17 19 6a2 2 0 0 0-3-3L5 14"/></svg></div>
+        <div class="body">
+          <h3>笔刷导入</h3>
+          <p>CLIP STUDIO PAINT（.sut／.sutg）、Photoshop（.abr）、Procreate 笔刷转成 SAI2 笔刷，预览后勾选导入。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="pro">
+  <div class="wrap">
+    <div class="sec-title">
+      <h2>高级模组包含</h2>
+      <p>全部直接加进 SAI2 原本的菜单、图层面板和工具，不用切换软件</p>
+    </div>
+    <div class="pro-grid">
+      <div class="box">
+        <h3>滤镜</h3>
+        <ul>
+          <li>色彩曲线、色阶、色彩平衡</li>
+          <li>渐变映射（附自定义渐变组）</li>
+          <li>动态模糊、放射状模糊</li>
+          <li>色相差、噪点、晕影、光晕</li>
+          <li>线稿抽出、高反差保留等</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>图层</h3>
+        <ul>
+          <li>图层效果：投影、外光晕、内光晕、笔画、浮雕</li>
+          <li>调整图层</li>
+          <li>图层标示颜色</li>
+          <li>保存／加载选区</li>
+          <li>选择、拾色时忽略指定图层</li>
+          <li>图层构图（一键切换图层显示组合）</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>笔刷与上色</h3>
+        <ul>
+          <li>液化笔刷（推移、旋转、缩拢、膨胀）</li>
+          <li>笔刷新参数：不累加、重叠不加深、水彩边界</li>
+          <li>散布笔刷颜色抖动跟压感</li>
+          <li>Gamut Lock 色环</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>动画与流程</h3>
+        <ul>
+          <li>逐格动画：每格停留时间、缩略图排序</li>
+          <li>导出 MP4、GIF、APNG、序列图</li>
+          <li>步骤记录与自动动作</li>
+          <li>每个功能都能单独开关、设快捷键</li>
+        </ul>
+      </div>
+    </div>
+    <p class="free-line"><b>不买也能用：</b>延时录制、笔刷管理与导入其他软件笔刷、SAI2 界面主题、二值化／色调分离／像素化滤镜，以及下方整套画图小帮手，全部免费。</p>
+
+    <div class="offer">
+      <div class="card main">
+        <h3>先免费试用 14 天</h3>
+        <p>到 Gumroad 免费领试用码（$0、不用绑卡），贴到 App 的“模组”页，14 天内全部高级功能都能用。</p>
+        <a class="btn primary" href="https://drawmate.gumroad.com/l/drawcompanion-14day" rel="noopener">免费领试用码</a>
+      </div>
+      <div class="card">
+        <h3>喜欢再买，一次永久使用</h3>
+        <p class="price-tag"><span id="price">NT$ 300</span><small>一次购买</small></p>
+        <ul>
+          <li>一次购买，不是订阅</li>
+          <li>换电脑、重灌用同一组重新启用</li>
+          <li>支持信用卡、PayPal 与台湾在地付款</li>
+        </ul>
+        <a class="btn ghost" href="buy.html">看价格与购买</a>
+      </div>
+    </div>
+    <p class="req-line"><b>需要正版 PaintTool SAI Ver.2（2026 版）</b>：目前支持 2026.10.19、2026.11.20、2026.11.29、2026.12.01 与 2026.12.06；SAI2 更新后，DrawCompanion 会尽快跟上，授权不会因此失效。</p>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="sec-title">
+      <h2>还附赠：免费的画图小帮手</h2>
+      <p>不买模组也能用。开着就自动记录画了多久，每天排好练习，参考图用小窗开着、不占画布</p>
+    </div>
+    <div class="hero-shot" style="margin-top:0">
+      <img src="../img/hero.webp" width="1800" height="1100" loading="lazy" alt="画布旁边的桌面宠物“墨墨”、对话泡泡与快捷面板：今日进度、每日任务、最近打开的作品缩略图与快捷按钮">
+    </div>
+    <div class="pillars" style="margin-bottom:8px">
+      <div class="pillar">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></div>
+        <h3>开着就会记录</h3>
+        <p>侦测 SAI2 正在画哪个文件，只计算真正下笔的时间；不用按开始、也不会忘记按停止。</p>
+      </div>
+      <div class="pillar">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></div>
+        <h3>每天知道要练什麽</h3>
+        <p>依你想练的技能排好速写、临摹、反覆练习；完成就打卡，连续天数与技能成长一目了然。</p>
+      </div>
+      <div class="pillar">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><rect x="13" y="12" width="6" height="6" rx="1"/></svg></div>
+        <h3>不占你的画面</h3>
+        <p>平常只有一只小宠物；参考图是可以穿透鼠标的小窗，单屏幕也能一边看一边画。</p>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="text">
+        <div class="kicker">桌面宠物 × 快捷面板</div>
+        <h3>点一下墨墨，常用的都在这</h3>
+        <p>启动后桌面只会出现墨墨，可以拖到任何地方。点一下打开快捷面板：</p>
+        <ul>
+          <li><b>今日进度</b>：今天画了几分钟、连续几天</li>
+          <li><b>每日任务</b>：开始、继续、打卡</li>
+          <li><b>最近打开</b>：作品缩略图，点了直接在 SAI2 打开</li>
+          <li><b>快捷按钮</b>：速写、临摹、快照、延时录制…可以自己换</li>
+        </ul>
+        <p>墨墨会依 SAI2 的状态切换动作，画太久会提醒你休息；宠物下方显示本次动笔时间与录制开关。</p>
+      </div>
+      <div class="shot narrow"><img src="../img/panel.webp" width="570" height="854" loading="lazy" alt="快捷面板：今日进度环、三项每日任务、最近打开的作品缩略图、快捷按钮"></div>
+    </div>
+
+    <div class="feature flip">
+      <div class="text">
+        <div class="kicker">参考小窗</div>
+        <h3>速写、临摹都在小窗里</h3>
+        <ul>
+          <li><b>速写</b>：本地图库或在线图库自动换图，<b>下笔时才倒数</b>，停笔看参考图时暂停</li>
+          <li><b>自动创建画布</b>：一轮速写一张 A4 画布，直接在 SAI2 开好</li>
+          <li><b>临摹研究</b>：7 条学习路径，每堂课有分段步骤、重点与完成检查；也能加入<b>自制或社区课程</b></li>
+          <li><b>穿透模式</b>：小窗半透明、鼠标点得穿，叠在画布上照着画</li>
+          <li><b>按住比对</b>：按住快捷键，把你的画布叠上参考图比较</li>
+          <li><b>AI 评监（可关闭）</b>：课程打卡时用你自己的 AI 密钥评分与简评，决定是否进入下一课（推荐 Google AI Studio，有每日免费额度）</li>
+          <li><b>灰阶、明度分阶、构图线</b>等检查工具</li>
+        </ul>
+      </div>
+      <div class="shot narrow"><img src="../img/sketch.webp" width="540" height="656" loading="lazy" alt="速写参考小窗：参考图、上方的检查工具栏、下方的上一张／暂停／下一张／画布按钮与倒数"></div>
+    </div>
+
+    <div class="feature">
+      <div class="text">
+        <div class="kicker">浮动笔记 × 参照窗口</div>
+        <h3>常用参数、参考图，随手放在旁边</h3>
+        <ul>
+          <li><b>浮动笔记</b>：多个标签页，记下色板、笔刷参数、角色设置。用 <code>```</code> 包起来的内容<b>一键复制</b></li>
+          <li>阅读／编辑两种模式，“完成”或 Ctrl+S 保存；标题可以<b>收合</b>，也能从目录跳转</li>
+          <li>编辑时 <b>Ctrl+V 粘贴截图</b>，点图片放大、复制回剪贴板；可以切换置顶</li>
+          <li><b>参照窗口</b>：不在课程中也能放一张参考图（打开文件、粘贴或拖进来），缩放平移、<b>吸色</b>、灰阶与构图线、穿透与按住比对</li>
+        </ul>
+      </div>
+      <div class="shot narrow"><img src="../img/notes.webp" width="570" height="960" loading="lazy" alt="浮动笔记：标签页、可收合的标题、色板与笔刷参数的一键复制区块、粘贴的参考图"></div>
+    </div>
+
+    <div class="feature flip">
+      <div class="text">
+        <div class="kicker">今日</div>
+        <h3>今天要练什麽，一眼就知道</h3>
+        <p>主窗口的“今日”页整理今天的动笔时间、每日任务、本周动笔长条图与技能动态，也会提醒你哪些技能太久没练。</p>
+        <ul>
+          <li>任务依每日练习时间与想加强的技能排出，可以换一个或手动加入</li>
+          <li>每周可以请假，连续天数不中断</li>
+          <li>第一次使用时用 30 秒调整练习份量，3 天后依你实际画的时间再建议一次</li>
+        </ul>
+      </div>
+      <div class="shot"><img src="../img/today.webp" width="1920" height="1200" loading="lazy" alt="今日页：今天动笔、连续天数、今日任务、本周动笔、SAI2 连接状态与技能动态"></div>
+    </div>
+
+    <div class="feature">
+      <div class="text">
+        <div class="kicker">成长</div>
+        <h3>每天的投入都看得到</h3>
+        <ul>
+          <li><b>练习月历</b>：打卡越多颜色越深，点日期看当天做了什麽</li>
+          <li><b>动笔时间统计</b>：周、月、半年、一年</li>
+          <li><b>技能卡</b>：各技能累积时数与等级</li>
+          <li>打卡时自动存一张画布快照，回头看自己的进步</li>
+        </ul>
+      </div>
+      <div class="shot"><img src="../img/growth.webp" width="1920" height="1200" loading="lazy" alt="成长页：连续天数、最长记录、本月打卡、练习月历热度图与单日明细"></div>
+    </div>
+
+    <div class="feature flip">
+      <div class="text">
+        <div class="kicker">作品</div>
+        <h3>每张作品画了多久，还有缩略图</h3>
+        <ul>
+          <li>保存、停笔时<b>自动截取作品缩略图</b>，列表直接看得到</li>
+          <li>动笔时间、开着的时间、动笔效率、画了几次</li>
+          <li>技能标签：这张画的时间算进哪些技能</li>
+          <li>另存为后可以把两个文件合并成一笔；延时录制的视频也在这里</li>
+        </ul>
+      </div>
+      <div class="shot"><img src="../img/works.webp" width="1920" height="1200" loading="lazy" alt="作品页：带缩略图的作品列表与右侧的大图预览、动笔统计"></div>
+    </div>
+
+    <div class="feature">
+      <div class="text">
+        <div class="kicker">客制化</div>
+        <h3>换成你自己的样子</h3>
+        <ul>
+          <li><b>自定义角色</b>：放上自己画的角色，每个状态可以有不同动画（PNG／GIF／APNG／WebP）</li>
+          <li><b>最多 5 只宠物轮流出场</b>、自定义动作（挥手、伸懒腰…）、<b>序列图自动切割</b></li>
+          <li><b>对话泡泡外观</b>：用一张图当泡泡，圈出文字范围，四角不变形；每只宠物也可以有自己的</li>
+          <li><b>“如果…就…”规则</b>：例如“连续画 50 分钟 → 墨墨提醒休息并做动作”、“拖着墨墨走 → 一路播指定动作，放下时说一句话”；也可以替每只宠物设专属规则</li>
+          <li><b>主题色与深浅色</b>、快捷面板的区块与按钮、快捷键</li>
+          <li><b>文字大小</b> 75%～150%</li>
+          <li>设置与角色可以<b>导出分享</b>给朋友，也能把角色上架到<b>社区宠物库</b>，或一键加入别人分享的角色</li>
+        </ul>
+      </div>
+      <div class="shot"><img src="../img/rules.webp" width="1920" height="1200" loading="lazy" alt="规则页：连续动笔提醒、打开练习文件、深夜提醒等“如果…就…”规则"></div>
+    </div>
+    <img class="themes" src="../img/themes.webp" width="2946" height="854" loading="lazy" alt="五种主题色的快捷面板：紫、蓝、青绿（浅色）、粉红、橘（浅色）">
+  </div>
+</section>
+
+<section id="start">
+  <div class="wrap">
+    <div class="sec-title">
+      <h2>开始使用</h2>
+      <p>免安装，解压后三步就好</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <h3>下载并解压</h3>
+        <p><a href="https://github.com/straydog3301/SAI2_DrawCompanion/releases/latest/download/DrawCompanion2.zip">点这里下载</a> <code>DrawCompanion2.zip</code>（约 36 MB），在文件上按右键 →“解压全部”到一个文件夹，例如 <code>D:\DrawCompanion</code>。</p>
+      </div>
+      <div class="step">
+        <h3>放好</h3>
+        <p>文件夹里有 <code>DrawCompanion2.exe</code> 和 <code>_internal</code> 文件夹，两个要放在一起。记录、设置、缩略图和视频也都存在这里，要搬家时整个文件夹一起搬。</p>
+      </div>
+      <div class="step">
+        <h3>双击 DrawCompanion2.exe</h3>
+        <p>桌面出现墨墨就完成了。打开 SAI2 开始画，其他设置都有默认值，用到时才会提醒你。</p>
+      </div>
+    </div>
+    <div class="req">
+      <div class="box">
+        <h3>需要</h3>
+        <ul>
+          <li>Windows 10 或 11（64 位）</li>
+          <li>PaintTool SAI Ver.2</li>
+          <li>在线图库（Unsplash／Pexels）需要免费密钥；不填也能用本地文件夹的参考图</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>第一次运行时</h3>
+        <ul>
+          <li>Windows 可能显示“Windows 已保护您的电脑”：按“其他信息 → 仍要运行”（<a href="#smartscreen">说明</a>）</li>
+          <li>请不要直接在 zip 里双击运行，要先解压；也不要把 exe 单独拿出来</li>
+          <li>同时只会有一份在运行，重复打开不会多开</li>
+          <li><b>用过测试版</b>：把 zip 解压到原本放 <code>DrawCompanion2.exe</code> 的文件夹、覆盖旧文件，记录与设置都会沿用</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="smart" id="smartscreen">
+      <h3>第一次运行出现“Windows 已保护您的电脑”？</h3>
+      <p>这是正常的，双击就能继续。之后再打开就不会出现了。</p>
+      <div class="smart-grid">
+        <div class="why">
+          <h4>为什麽会出现</h4>
+          <p>这个窗口（颜色会跟着你的 Windows 主题色）是 Windows 内建的 Microsoft Defender SmartScreen。它会挡下“下载人数还不多、而且没有数位签章”的程序。DrawCompanion 是个人开发的工具，没有购买每年数百美元的代码签章证书，下载的人也还不多，所以 Windows 还“不认识”它。这不是侦测到病毒，窗口里也没有说找到任何威胁。</p>
+          <h4>为什麽可以放心</h4>
+          <ul>
+            <li>下载文件放在 <a href="https://github.com/straydog3301/SAI2_DrawCompanion/releases">GitHub Releases</a>；程序内建的自动更新会验证开发者的数位签章，文件被换掉就不会安装</li>
+            <li>通过 SAI2 的窗口标题判断你在画哪个文件，不会修改 SAI2 的设置或你已有的作品文件</li>
+            <li>不需要系统管理员权限，记录只存在程序所在的文件夹</li>
+            <li>请只从这个网页的下载按钮下载；从其他地方取得的文件无法保证内容相同</li>
+            <li>还是不放心的话，可以先把下载的 zip 上传到 <a href="https://www.virustotal.com/">VirusTotal</a> 用数十种防毒软件扫描</li>
+          </ul>
+        </div>
+        <div class="howto">
+          <figure>
+            <img src="../img/smartscreen.webp" width="523" height="492" loading="lazy" alt="Windows 已保护您的电脑：Microsoft Defender SmartScreen 已防止某个无法辨识的应用程序启动，下方有“其他信息”链接与“不要运行”按钮">
+            <figcaption><b>1.</b> 点左边的“<b>其他信息</b>”文字链接（不要按“不要运行”）</figcaption>
+          </figure>
+          <figure>
+            <div class="win" role="img" aria-label="点了其他信息之后：显示应用程序 DrawCompanion2.exe、发行者 未知的发行者，下方多出“仍要运行”按钮">
+              <div class="t">Windows 已保护您的电脑</div>
+              <div>Microsoft Defender SmartScreen 已防止某个无法辨识的应用程序启动。运行此应用程序可能会让您的电脑暴露在风险中。</div>
+              <div class="kv"><span>应用程序：</span>DrawCompanion2.exe<br><span>发行者：</span>未知的发行者</div>
+              <div class="btns"><span class="run">仍要运行</span><span class="no">不要运行</span></div>
+            </div>
+            <figcaption><b>2.</b> 确认应用程序是 <code>DrawCompanion2.exe</code>，按“<b>仍要运行</b>”</figcaption>
+          </figure>
+        </div>
+      </div>
+      <p class="alt">另一个方法：解压<b>之前</b>在 zip 上按右键 →“内容”→ 勾选下方的“解除封锁”→ 确定，解压出来的程序就不会再跳出提醒。公司或学校电脑若被管理员锁定、没有“仍要运行”按钮，就需要请管理员协助。</p>
+    </div>
+  </div>
+</section>
+
+<section id="updates">
+  <div class="wrap updates">
+    <div class="sec-title">
+      <h2>近期更新</h2>
+      <p>每一版修了什麽，方便你决定要不要更新</p>
+    </div>
+    <p class="update-how">更新方式：程序会自动检查新版，在“设置 › 一般 › 更新”按“更新并重新启动”即可。还在用测试版（beta）的话，请手动下载 <code>DrawCompanion2.zip</code> 一次，解压到原本的文件夹覆盖旧文件；记录与设置都会保留。</p>
+
+    <details class="rel" open>
+      <summary><span class="ver">v2.6.1</span><span class="tag">目前版本</span><span class="date">2026-12-06</span></summary>
+      <p class="lead2">支持 SAI2 2026.12.06 新版。</p>
+      <h4>新功能</h4>
+      <ul>
+        <li><b>支持 SAI2 2026.12.06</b>：滤镜、图层效果、调整图层、笔刷参数、液化、动画、像素工具等模组功能与授权都支持新版，2026.10.19、2026.11.20、2026.11.29、2026.12.01 也能继续用</li>
+      </ul>
+      <h4>修正</h4>
+      <ul>
+        <li>编辑调整图层时，对话框的“预览”取消勾选没有作用；现在取消预览就暂时不应用调整</li>
+      </ul>
+    </details>
+
+    <details class="rel">
+      <summary><span class="ver">v2.6.0</span><span class="date">2026-12-06</span></summary>
+      <p class="lead2">新增像素工具模组分组，动画预览不再闪烁，液化笔刷更清晰。</p>
+      <h4>像素工具（新模组分组）</h4>
+      <ul>
+        <li><b>色收敛</b>：像素画减色，自动挑 2～256 色或对应到导入的调色盘（.gpl / .pal / .ase / .hex），可加 Bayer、Floyd–Steinberg、Atkinson 抖色与透明门槛；“色板组”页可以直接点击调色盘面板的色板组；也可以做成调整图层</li>
+        <li><b>像素笔刷</b>：笔刷参数多出 Pixel Perfect（去掉 1px 线条 L 形转角多出来的点）、强制无反锯齿、Bayer 网点密度（对齐画布，可用压感控制）</li>
+        <li><b>智慧缩小、像素外框、噪点清理、位移（环绕）</b>：每格取出现最多的颜色来缩小；硬边外框（内 / 外侧、4 / 8 方向、选择性外框）；清掉小噪点；做无缝图块时把图案环绕位移。智慧缩小也能做成调整图层（格子 2～32 px，不改原图）</li>
+        <li><b>全域换色与调色盘面板</b>：依明度把颜色对应到色板；“调色盘”浮动面板可从画布创建色板、导入导出，改色板时同步改画布，还有明暗笔、换色笔，以及检查不在调色盘里的颜色</li>
+        <li><b>像素渐变</b>：渐变工具可做 2～32 阶色带，加 Bayer 抖色</li>
+        <li><b>无缝预览面板</b>：把画布、选区或网格的一格重复铺满检查接缝，1× / 2× / 4× 放大；可照网格切格导出 PNG 或 sprite sheet</li>
+      </ul>
+      <h4>动画</h4>
+      <ul>
+        <li><b>画布预览不再闪烁</b>：“同步”播放时先合成好每一格，直接画在画布上（跟着缩放、旋转、翻转），播放中不再切换图层</li>
+        <li><b>导出缩小 1/2、1/4、1/8</b>：放大倍率菜单多了缩小，每 N×N 取出现最多的颜色，把放大画的像素图导出成原本的点；GIF、APNG、序列图、MP4 都适用</li>
+      </ul>
+      <h4>改进</h4>
+      <ul>
+        <li><b>液化笔刷更清晰</b>：取样改用 Catmull-Rom，边缘不起光晕；连续推动沿用同一张原图，不会越推越糊</li>
+        <li>自制对话框（色收敛、全域换色、调色盘、渐变映射、自动动作等）跟着 SAI2 界面配色，深色模式也一致</li>
+        <li>“模组”页统一标示支持的 SAI2 版本（2026.10.19、2026.11.20、2026.11.29、2026.12.01）</li>
+      </ul>
+    </details>
+
+    <details class="rel">
+      <summary><span class="ver">v2.5.6</span><span class="date">2026-12-02</span></summary>
+      <p class="lead2">自动动作大幅强化：批次处理、保存 / 打开文件、回圈，画布大小等参数也能记录与修改。</p>
+      <h4>自动动作</h4>
+      <ul>
+        <li><b>批次处理</b>：动作右键“批次处理...”，选文件夹（可含子文件夹）与文件类型，逐文件打开 → 播放动作 → 另存（路径可用变量）→ 关闭；出错时可停止或记下来继续，结束时列出成功 / 失败与原因</li>
+        <li><b>新步骤</b>：保存 / 另存为、打开文件、关闭文件、选图层、重新命名图层、暂停（提示后继续 / 停止，或停下让你操作后从下一步继续），以及回圈（重复 n 次，可巢状；{i} 代表第几次，可用在文件名与图层名称）</li>
+        <li><b>记录更多参数</b>：“画布大小”（尺寸 / 扩充两个分页）、“图像尺寸”、扩大 / 缩小选择、外框的参数都会记下来，列表上看得到，双击可在原本的对话框里修改，播放时依目前画布应用（一个可撤销的步骤）</li>
+        <li><b>多选与剪贴板</b>：动作与步骤可用 Shift / Ctrl 多选、Ctrl+A 全选，一起删除、禁用、移动、创建复本或导出；Ctrl+C / Ctrl+X / Ctrl+V 复制、剪切、粘贴</li>
+      </ul>
+    </details>
+
+    <details class="rel">
+      <summary><span class="ver">v2.5.5</span><span class="date">2026-12-01</span></summary>
+      <p class="lead2">支持 SAI2 2026.12.01 新版，新增图层构图。</p>
+      <h4>新功能</h4>
+      <ul>
+        <li><b>支持 SAI2 2026.12.01</b>：滤镜、图层效果、调整图层、笔刷参数、液化、动画等模组功能与授权都支持新版，2026.10.19、2026.11.20、2026.11.29 也能继续用</li>
+        <li><b>图层构图</b>（仅 SAI2 2026 版）：像 CSP 的图层构图，“窗口”菜单打开的面板，把所有图层的显示 / 隐藏、不透明度、混合模式存成有名字的构图，点一下就切换，可以更新、改名、删除；不透明度与混合模式可以 Ctrl+Z 还原，面板的“撤销”可整组还原切换前的状态</li>
+      </ul>
+    </details>
+
+    <details class="rel">
+      <summary><span class="ver">v2.5.4</span><span class="date">2026-11-29</span></summary>
+      <p class="lead2">支持 SAI2 2026.11.29 新版。</p>
+      <h4>新功能</h4>
+      <ul>
+        <li><b>支持 SAI2 2026.11.29</b>：滤镜、图层效果、调整图层、笔刷参数、液化、动画等模组功能与授权都支持新版，2026.10.19、2026.11.20 也能继续用</li>
+      </ul>
+    </details>
+
+    <details class="rel">
+      <summary><span class="ver">v2.5.3</span><span class="date">2026-11-25</span></summary>
+      <p class="lead2">修正 SAI2 2026.11.20 的图层效果与大图动画导出被裁切。</p>
+      <h4>修正</h4>
+      <ul>
+        <li>SAI2 2026.11.20 无法使用图层效果（笔画、外光晕、浮雕、投影、内光晕）</li>
+        <li>动画导出在画布比画面大时被裁掉下半部或右边（所有格式），动画预览也一并修正</li>
+      </ul>
+    </details>
+
+    <details class="rel">
+      <summary><span class="ver">v2.5.2</span><span class="date">2026-11-22</span></summary>
+      <p class="lead2">导入笔刷支持 CSP 工具群组与一次导入多个文件，SAI2 主题图标颜色修正。</p>
+      <h4>改进</h4>
+      <ul>
+        <li><b>导入笔刷支持 CLIP STUDIO PAINT 工具群组（.sutg）</b>，也可以一次选多个笔刷文件导入</li>
+        <li>导入预览列表可以用 Shift / Ctrl 多选</li>
+        <li>SAI2 主题：图标颜色维持原色，不再出现蓝线与白边；打开 / 保存对话框的文件面板跟着主题变色</li>
+      </ul>
+      <h4>修正</h4>
+      <ul>
+        <li>按“编辑主题”偶尔会让程序被强制关闭</li>
+      </ul>
+    </details>
+
+    <details class="rel">
+      <summary><span class="ver">v2.5.1</span><span class="date">2026-11-21</span></summary>
+      <p class="lead2">支持 SAI2 2026.11.20 新版，SAI2 之后再更新时先保留授权。</p>
+      <h4>新功能</h4>
+      <ul>
+        <li><b>支持 SAI2 Ver.2 Alpha 2026.11.20</b>：模组功能与授权都支持新版，2026.10.19 版也能继续用</li>
+        <li><b>SAI2 再更新时先保留授权</b>：还没支持的新版 SAI2 不会变成未授权；模组功能等 DrawCompanion 更新支持后出现</li>
+      </ul>
+      <h4>改进</h4>
+      <ul>
+        <li>小帮手、每日任务等页面加上左侧区段导览；自制宠物页改成一页往下滚动</li>
+      </ul>
+      <h4>修正</h4>
+      <ul>
+        <li>自制宠物的动作面板会撑到画面外</li>
+      </ul>
+    </details>
+
+    <details class="older">
+      <summary>显示更早的版本</summary>
+    <details class="rel">
+      <summary><span class="ver">v2.5.0</span><span class="date">2026-11-19</span></summary>
+      <p class="lead2">笔刷页与导入其他软件笔刷、宠物沿着窗口边走与爬墙、规则离开提醒与高级设置。</p>
+      <h4>新功能</h4>
+      <ul>
+        <li><b>笔刷页</b>（仅 SAI2）：浏览与整理笔刷形状、纹理、纸张材质与自定义工具，可以改名、搬分类、删除，导出导入 .dcbrush 素材包</li>
+        <li><b>导入其他软件的笔刷</b>：Procreate、Photoshop（.abr）、CLIP STUDIO PAINT（.sut）转成 SAI2 笔刷。两边的笔刷引擎不同，受限于 SAI2 本身的功能，只能尽量接近，无法做到与原始软件完全一致的效果</li>
+        <li><b>导入网络上分享的 SAI2 素材</b>文件夹或 .zip，预览后勾选导入</li>
+        <li><b>SAI2 笔刷新参数</b>（仅 SAI2 2026 版）：不累加 / 重叠不加深、水彩边界、散布笔刷的颜色抖动跟压感</li>
+        <li><b>宠物沿着屏幕与窗口四周走</b>：任务栏、窗口顶端与侧边都能走，会爬墙、跳上附近的窗口；自定义角色可以加走路、爬墙动画</li>
+        <li><b>宠物跑到你正在看的屏幕</b>提示，说完回原位；泡泡改成排队不再互相盖掉</li>
+        <li><b>规则：离开绘图软件 N 分钟提醒</b>，以及高级设置（时段、星期、前景、再提醒间隔、冷却、每天上限、“稍后提醒”按钮）；规则页显示上次触发，可以“试一下”</li>
+        <li>“隐藏（直到我叫回来）”、新快捷键（步骤记录、色环、保存 / 加载选区）</li>
+      </ul>
+      <h4>改进</h4>
+      <ul>
+        <li>模组页分组收合；规则触发记录保存，重开 App 不会重复提醒；下拉菜单不再被滚轮改到</li>
+      </ul>
+      <h4>修正</h4>
+      <ul>
+        <li>宠物有时卡在拖动动画；“晚上这个时间后”过午夜的判断；SAI2 偶尔出现“侦测到程序内部状态异常”</li>
+      </ul>
+    </details>
+
+    <details class="rel">
+      <summary><span class="ver">v2.4.1</span><span class="date">2026-11-17</span></summary>
+      <p class="lead2">动画逐格模式与 MP4 导出、更多外观选项、参照窗口更好用。</p>
+      <h4>新功能</h4>
+      <ul>
+        <li><b>动画逐格模式</b>（仅 SAI2 2026 版）：时间轴 / 逐格切换，每格可以设不同的停留时间，有缩略图、拖动排序、新增 / 删除格</li>
+        <li><b>动画导出 MP4</b>；导出倍率（×1～×8）与循环次数 GIF、APNG、序列图、MP4 都适用；预览窗口可以缩放到 1600% 与平移</li>
+        <li><b>渐变组、自动动作导入 / 导出</b>：可以导出单一群组或全部，分享给别人或搬到另一台电脑</li>
+        <li><b>更多外观选项</b>：自定义主色与四种新主色、深色 / 浅色底色风格（含纯黑 OLED、纸张米色）、圆角大小、界面字体</li>
+      </ul>
+      <h4>改进</h4>
+      <ul>
+        <li><b>参照窗口</b>：四边都可以拉大小、按住工具栏空白处拖动；画布比对改成按住时显示完整画布（不变形），放开切回参考图</li>
+        <li><b>SAI2 界面主题</b>：新增群组颜色、橙色高光边框、棕色标题文字等设置</li>
+        <li>补上漏掉的英文 / 日文翻译</li>
+      </ul>
+    </details>
+
+    <details class="rel">
+      <summary><span class="ver">v2.4.0</span><span class="date">2026-11-16</span></summary>
+      <p class="lead2">SAI2 界面主题（免费）、Gamut Lock 色环、保存选区。</p>
+      <h4>新功能</h4>
+      <ul>
+        <li><b>SAI2 界面主题</b>（免费，仅 SAI2 2026-10-19 版；主题模组作者：久远.悠）：在“工具”页用几个主色换掉 SAI2 的界面配色，有实时预览；内建浅色、中灰、深色，也能存自己的主题、导入导出。SAI2 要先切成浅色模式，重新启动 SAI2 生效</li>
+        <li><b>Gamut Lock 色环</b>（仅 SAI2 2026 版）：“窗口”菜单打开的色环面板，可套三角、四边、六角、圆、椭圆、双圆遮罩，遮罩外的颜色点不到；下笔后换色会记住“前一次”用的颜色，点一下就换回去</li>
+        <li><b>保存 / 加载选区</b>（仅 SAI2 2026 版）：存在隐藏的图层文件夹里、跟著作品保存；加载时 Shift 增加、Alt 减去、Shift+Alt 交集</li>
+        <li><b>选择 / 拾色时忽略图层</b>（仅 SAI2 2026 版）：勾起来的图层在 Shift+Ctrl+点击选择与拾色时会被跳过</li>
+      </ul>
+      <h4>修正</h4>
+      <ul>
+        <li>SAI2 笔画效果用在半透明笔刷上时的溢色与粗细不一致</li>
+      </ul>
+    </details>
+
+    <details class="rel">
+      <summary><span class="ver">v2.3.2</span><span class="date">2026-11-13</span></summary>
+      <p class="lead2">新的程序图标。</p>
+      <h4>改进</h4>
+      <ul>
+        <li><b>新的程序图标</b>：白鼬“默默”抱着笔。exe、窗口、任务栏与系统托盘改用深色圆角方块加浅色白鼬；这个网页的 LOGO 也会跟着深浅色主题切换</li>
+      </ul>
+    </details>
+
+    <details class="rel">
+      <summary><span class="ver">v2.3.1</span><span class="date">2026-11-13</span></summary>
+      <p class="lead2">修正录制开关显示错误，“录制”页可以直接下载 ffmpeg。</p>
+      <h4>修正</h4>
+      <ul>
+        <li>从宠物下方的录制按钮等地方开关录制后，“录制”页的开关没有跟着动：看起来开着其实是关的，按下去反而做了相反的事（例如以为关掉了，其实是打开，视频没有合成）</li>
+      </ul>
+      <h4>改进</h4>
+      <ul>
+        <li>“录制 › 录制设置”新增“合成视频”：显示目前用 ffmpeg 还是 Windows 内建功能，可以直接下载 ffmpeg；装好后按“重新侦测”（或等几秒）就会使用，不用重开程序</li>
+        <li>更新完成后宠物的“看更新内容”改成打开这个网页的近期更新</li>
+      </ul>
+    </details>
+
+    <details class="rel">
+      <summary><span class="ver">v2.3.0</span><span class="date">2026-11-13</span></summary>
+      <p class="lead2">SAI2 液化笔刷、六个新滤镜与两种图层效果；延时录制不用再安装 ffmpeg。</p>
+      <h4>新功能（SAI2 2026 版）</h4>
+      <ul>
+        <li><b>液化笔刷</b>：“新增工具”选“液化”，可推移、顺时针／逆时针旋转、缩拢、膨胀；浓度决定强度，可以跟压感。能同时处理选择的多个图层，画的时候实时预览，一笔一次 Ctrl+Z</li>
+        <li><b>新滤镜</b>：色彩曲线、动态模糊、放射状模糊、色相差、色彩平衡、渐变映射（附新的拾色器与自定义渐变组）</li>
+        <li><b>新图层效果</b>：外光晕、浮雕，画图时实时更新</li>
+        <li>每个滤镜都能在“工具”页单独开关、设快捷键；笔画、外光晕、浮雕的颜色改成点色块开拾色器调整</li>
+      </ul>
+      <h4>改进</h4>
+      <ul>
+        <li><b>延时录制不用再安装 ffmpeg</b>：没有 ffmpeg 时改用 Windows 内建的 Media Foundation 合成视频、合并片段、导出指定长度；有装 ffmpeg 时照样优先使用（较快、文件较小）</li>
+        <li>Windows N 版请先安装“媒体功能套件”（Media Feature Pack）</li>
+      </ul>
+    </details>
+
+    <details class="rel">
+      <summary><span class="ver">v2.2.0</span><span class="date">2026-11-08</span></summary>
+      <p class="lead2">也能搭配 Photoshop 和 Clip Studio Paint 使用。</p>
+      <h4>新功能</h4>
+      <ul>
+        <li><b>支持 Photoshop 与 Clip Studio Paint</b>：在“设置 › 一般 › 绘图软件”切换。动笔时间、每日打卡、作品记录、最近打开、画布快照与课程打卡截图都跟着选的软件；同一个文件换软件画仍是同一笔记录</li>
+        <li>Photoshop 读窗口标题判断目前的文件，画布截图需要 Photoshop 画面没被挡住；Clip Studio Paint 读开着的文件列表（开好几张时以最后打开的为准），截图是最后一次保存的样子</li>
+        <li>延时录制与模组只支持 SAI2：换成其他软件时这两页会压灰</li>
+      </ul>
+      <h4>修正</h4>
+      <ul>
+        <li>个别宠物的规则按“新增规则”没有反应；新规则改为加在列表最上方</li>
+      </ul>
+    </details>
+
+    <details class="rel">
+      <summary><span class="ver">v2.1.0</span><span class="date">2026-11-08</span></summary>
+      <p class="lead2">社区宠物库：把自己画的角色分享给大家，也能一键加入别人的角色。</p>
+      <h4>新功能</h4>
+      <ul>
+        <li><b>社区宠物库</b>：小帮手页的“社区宠物库”可以浏览其他人分享的角色，卡片直接播放待命动画，显示作者、动作与规则数；按“加入”会先预览，会开网址、打开文件案、录制或存快照的规则默认禁用</li>
+        <li><b>上架自己的角色</b>：自定义角色的“数据”分页可以上架、上传新版本或下架，和课程库共用作者密钥；作者更新后，加入过的人会看到“更新到新版”，更新时保留阵容位置</li>
+        <li>可以检举不当内容或盗用的角色，累积检举会先自动隐藏</li>
+      </ul>
+    </details>
+
+    <details class="rel">
+      <summary><span class="ver">v2.0.0</span><span class="date">2026-11-08</span></summary>
+      <p class="lead2">2.0 正式版：自己做课程、分享到社区课程库，以后更新也不用再手动下载。</p>
+      <h4>新功能</h4>
+      <ul>
+        <li><b>自动更新</b>：每天最多检查一次新版，有新版时宠物会告诉你；在“设置 › 一般 › 更新”按“更新并重新启动”就完成，记录与设置都保留。新版启动失败会自动退回上一版</li>
+        <li><b>自制课程</b>：课程编辑器可以写步骤、放参考图、设置通过标准与评分项目，试评并用自己的作品校准 AI 评分；可以导出 <code>.dccourse</code> 分享</li>
+        <li><b>社区课程库</b>：直接上架自己的课程，浏览、加入别人分享的课程，作者可以随时更新或下架</li>
+        <li><b>拖动宠物的规则</b>：新增“拖动宠物时”“放下拖动的宠物时”触发：被拖着走的整段时间都播指定的动作，放下时可以再说一句</li>
+        <li><b>改成文件夹版</b>：下载 zip 解压即可使用，不必每次启动先解开整个程序，打开更快；自动更新会替换整个程序文件夹，并保留上一版供退回</li>
+      </ul>
+      <h4>界面调整</h4>
+      <ul>
+        <li>不再侦测 1.x：开着 1.x 时 2.0 也照常记录（请不要同时开两版）</li>
+        <li>“新增模板”按钮移到每日任务的“任务模板”旁；一般页不再重复放滤镜模组开关</li>
+        <li>“工具”页分成“模组”（SAI2 滤镜与图层效果）和“录制”两页</li>
+        <li>“外观”并入“一般”；“参考图来源”和“AI 评监”合并成“课程设置”</li>
+        <li>课程编辑器、勾选框、列表与表格改用和主窗口一致的样式</li>
+        <li>社区课程库、密钥信息、导出课程、粘贴分享码等弹窗统一样式，浅色主题下也正确显示；系统对话框的按钮改为中文</li>
+      </ul>
+      <h4>修正</h4>
+      <ul>
+        <li>未保存的画布保存合并后，之后同名的新画布（例如同一分钟内重开 SAI2）不会再被算进先前的作品</li>
+      </ul>
+    </details>
+
+    <details class="rel">
+      <summary><span class="ver">v2.0.0-beta.8</span><span class="date">2026-11-04</span></summary>
+      <p class="lead2">宠物变成一整个阵容：轮流陪你画、各有自己的动作、规则和对话框，还能打包分享。</p>
+      <h4>新功能</h4>
+      <ul>
+        <li><b>小帮手页</b>：设置里的“宠物”和“规则”合并成“小帮手”。最前面的“一般”放所有宠物共用的规则、默认对话框与外观；点宠物就编辑那一只</li>
+        <li><b>最多 5 只宠物</b>：每次启动固定一只、随机、依序轮流或每天换一只；右键点宠物可以临时换</li>
+        <li><b>自定义动作</b>：每只最多 20 个（挥手、伸懒腰…），可以设成播一次或循环、待命时偶尔播；规则可以触发“双击宠物”“宠物出场时”</li>
+        <li><b>序列图</b>：一张图排好多格（例如 1 列 10 格、2 列 5 格）会自动判断怎麽切，也能自己调；1 列 30 格以上的长条图可以滚动、缩放、逐格查看。也可以一次选多张图当成动画</li>
+        <li><b>宠物专属规则与对话框</b>：只在那只出场时生效，跟着角色包一起导出</li>
+        <li><b>角色包分享</b>：导入前先预览动画、对话框和规则；会开网址、打开文件案的规则默认禁用。墨墨也能“复制成自定义角色”再改</li>
+        <li><b>笔画图层效果</b>：可选内部／居中／外部、大小 1～100，颜色改用色相／饱和度／明度色条</li>
+      </ul>
+    </details>
+
+    <details class="rel">
+      <summary><span class="ver">v2.0.0-beta.7</span><span class="date">2026-10-31</span></summary>
+      <p class="lead2">SAI2 里直接用的滤镜与“笔画”图层效果（可在“工具”页开关），也修正了和汉化模组的冲突。</p>
+      <h4>新功能</h4>
+      <ul>
+        <li><b>SAI2 内建滤镜扩充</b>（“工具”页打开，下次启动 SAI2 生效）：SAI2 顶部“滤镜 → 效果”多了二值化、色调分离、像素化、锐化（2026 版另有色彩曲线），每个滤镜都能设快捷键，原生对话框、实时预览、支持 Ctrl+Z；可逐项开关。认不得的 SAI2 版本不会注入</li>
+        <li><b>笔画图层效果</b>（SAI2 2026 版）：图层面板“特殊效果”多一项“笔画”，沿图形内侧描边，可调宽度、强度与颜色，画图时实时更新、支持 Ctrl+Z；每个图层记住自己的颜色。在没装模组的 SAI2 打开会显示成水彩边缘，不会坏文件</li>
+      </ul>
+      <h4>修正</h4>
+      <ul>
+        <li>模组只放 <code>mscms.dll</code>，不再放 <code>dwmapi.dll</code>：旧版放的 <code>dwmapi.dll</code> 会让汉化模组跳出警告、SAI2 无法启动，更新后会自动清掉（只清本程序放的文件）</li>
+        <li>录制设置的用词改为 SAI2 的“新增浮动查看”快捷键</li>
+        <li>浅色外观的浮动笔记：标签页与阅读／编辑区跟着外观配色，不再是深底深字</li>
+      </ul>
+    </details>
+
+    <details class="rel">
+      <summary><span class="ver">v2.0.0-beta.6</span><span class="date">2026-10-29</span></summary>
+      <p class="lead2">画图时的好帮手：随手记参数的浮动笔记、放自己参考图的参照窗口，以及可以调整的文字大小。</p>
+      <h4>新功能</h4>
+      <ul>
+        <li><b>浮动笔记</b>：随手记下色板、笔刷参数、角色设置。多个标签页；用 <code>```</code> 或 <code>~~~</code> 包起来的内容一键复制；标题可收合、有目录；编辑时 Ctrl+V 粘贴截图，点图放大或复制回剪贴板；可切换置顶</li>
+        <li><b>参照窗口</b>：不在课程中也能放一张自己的参考图（打开文件、粘贴、拖进来），关掉后记住；缩放平移、吸色（点一下复制色码）、翻转、灰阶、明度分阶、构图线、穿透与按住比对</li>
+        <li><b>文字大小</b>（设置 › 外观）：75%～150%，所有窗口一起缩放、立刻应用</li>
+      </ul>
+    </details>
+
+    <details class="rel">
+      <summary><span class="ver">v2.0.0-beta.5</span><span class="date">2026-10-28</span></summary>
+      <p class="lead2">不用先保存也会记录；作品的延时视频可以合并、导出成指定长度。也修正了几个让动笔时间记错的问题，建议更新。</p>
+      <h4>新功能</h4>
+      <ul>
+        <li><b>不用先保存</b>：新画布（“新增画布1”）也照常记录动笔时间和延时录制。保存的那一刻会自动接到正式作品；最后没保存的录制保留在“未保存的画布”文件夹</li>
+        <li><b>延时视频后制</b>（作品页）：把同一个作品的多段录制合并成一部，或导出成指定长度（例如 60 秒）。分辨率不同时等比例缩放补边，不会变形；原始片段保留</li>
+        <li>快捷按钮“<b>新画布</b>”：直接叫出 SAI2 的新增画布窗口（你的默认尺寸列表）；还没保存的提醒附“现在保存”按钮</li>
+      </ul>
+      <h4>修正</h4>
+      <ul>
+        <li><b>今日总计少算</b>：换文件或关闭文件时，最近画的一段时间没有算进“今天画了多久”</li>
+        <li><b>合并作品漏算</b>：合并作品时，正在画的那段时间没有一起并过去</li>
+        <li>控制中心最小化后，从宠物面板再打开时会还原窗口并回到最上层</li>
+      </ul>
+    </details>
+
+    <details class="rel">
+      <summary><span class="ver">v2.0.0-beta.4</span><span class="tag warn">新版 SAI2 必要</span><span class="date">2026-10-28</span></summary>
+      <p class="lead2">修正新版 SAI2（2026-10）的文件路径问题。用新版 SAI2 的人请一定要更新。</p>
+      <h4>修正</h4>
+      <ul>
+        <li><b>作品打不开、被记成新的一笔</b>：新版 SAI2 标题的路径写法改了（多了“本地”、桌面上的文件只显示文件名），造成快捷面板与作品页开不了作品，同一个作品也被记成好几笔。现在不论从哪里打开都记在同一笔，第一次启动会自动把多出来的记录并回原本那一笔（时间相加）</li>
+      </ul>
+      <h4>改善</h4>
+      <ul>
+        <li><b>延时录制“隐藏浮动查看”</b>：新版 SAI2 的“新增浮动查看”默认没有快捷键。先在 SAI2 替它指定一组（例如 Ctrl+Shift+N），再到“工具”页填入相同的组合就能用；没设置时改用“只录画纸”</li>
+        <li>录制遇到问题时，宠物会说明原因</li>
+      </ul>
+    </details>
+
+    <details class="rel">
+      <summary><span class="ver">v2.0.0-beta.3</span><span class="date">2026-10-24</span></summary>
+      <h4>新功能</h4>
+      <ul>
+        <li><b>AI 评监（可关闭，默认关闭）</b>：课程打卡时用你自己的 AI 密钥评分并附简评，决定是否进入下一课；不同意可以改分数</li>
+        <li><b>作品页</b>：列表与详细数据各自滚动、一次删除多笔记录、设置“不记录的文件夹”（例如“下载”）</li>
+      </ul>
+      <h4>改善与修正</h4>
+      <ul>
+        <li><b>只留下画纸</b>：作品缩略图、研究比对、打卡快照与延时录制都不再包含 SAI2 的外框、滚动条与工作区</li>
+        <li><b>录制跟着目前画的作品</b>：换文件画图时不再只录第一个文件，动笔时间也记到正确的作品；每个作品各自一部视频</li>
+        <li><b>视频不再变形</b>：录制途中调整面板或窗口大小时，等比例缩放补边</li>
+        <li><b>录制不再遗失</b>：程序当机或断电留下的录制，下次启动时可以合成</li>
+      </ul>
+    </details>
+
+    <details class="rel">
+      <summary><span class="ver">v2.0.0-beta.2</span><span class="date">2026-10-24</span></summary>
+      <ul>
+        <li><b>速写换图卡住</b>：在线图库有一张图下载卡住时，之后都不会换图；现在会先在背景抓好下一张，卡住会自动解锁</li>
+        <li>速写改为“下笔时才倒数”，开始一轮时自动创建 A4 横向画布并在 SAI2 打开</li>
+        <li>快捷面板的“最近打开”改为作品缩略图；保存、停笔时自动截取作品缩略图</li>
+      </ul>
+    </details>
+
+    <details class="rel">
+      <summary><span class="ver">v2.0.0-beta.1</span><span class="date">2026-10-23</span></summary>
+      <ul>
+        <li>第一个 2.0 测试版：桌面宠物与快捷面板、参考小窗、每日任务与课程、成长、作品、延时录制、客制化</li>
+      </ul>
+    </details>
+    </details>
+  </div>
+</section>
+
+<section id="feedback">
+  <div class="wrap">
+    <div class="feedback">
+      <div>
+        <h2>意见反馈</h2>
+        <p>好用、难用、看不懂、坏掉，或是希望加入的功能，都欢迎告诉我。每一则反馈都会看。</p>
+        <ol>
+          <li>填写下方的反馈表单，写下发生什麽事、在哪个功能、怎麽重现</li>
+          <li>程序出错时，文件夹里的 <code>drawcompanion2_error.log</code> 一起粘贴会很有帮助</li>
+          <li>表单不需要登录 Google，联系方式可以不填</li>
+        </ol>
+        <div class="cta" style="justify-content:flex-start">
+          <a class="btn primary" href="https://docs.google.com/forms/d/e/1FAIpQLSdmVgbIjduOo64vnu7S4OUdu1t54_-3mCNL4WLYcpwTzY8taw/viewform" target="_blank" rel="noopener">填写反馈表单</a>
+        </div>
+      </div>
+      <div>
+        <h3 style="margin-top:0">欢迎聊聊</h3>
+        <div class="wish">
+          <span>动笔时间记得准吗</span>
+          <span>速写的难度与时间</span>
+          <span>每日任务的份量</span>
+          <span>作品缩略图有没有抓对</span>
+          <span>在 SAI2 打开文件顺不顺</span>
+          <span>宠物会不会挡到画面</span>
+          <span>高分辨率屏幕的显示</span>
+          <span>哪里看不懂</span>
+          <span>希望加入的功能</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap faq">
+    <div class="sec-title"><h2>常见问题</h2></div>
+    <details>
+      <summary>高级模组要怎麽试用？要付钱吗？</summary>
+      <p>先下载并打开 DrawCompanion，再到 <a href="https://drawmate.gumroad.com/l/drawcompanion-14day" rel="noopener">Gumroad 免费领试用码</a>（$0，不用绑卡），贴到 App 的“模组”页按“启用”、重新启动 SAI2 即可。从第一次启用起 14 天内全部高级功能都能用，每份 SAI 授权可以试用一次。喜欢再到<a href="buy.html">购买页</a>买正式授权。</p>
+    </details>
+    <details>
+      <summary>高级模组需要哪个版本的 SAI2？</summary>
+      <p>需要正版 PaintTool SAI Ver.2 的 2026 版（目前支持 2026.10.19、2026.11.20、2026.11.29、2026.12.01 与 2026.12.06），授权绑定你的 SAI 授权证书。旧版 SAI2 或 SAI1 无法使用高级模组，但画图小帮手、笔刷导入等免费功能不受影响。SAI2 推出新版时，还没支持的版本不会让授权失效，等 DrawCompanion 更新后就能继续用。</p>
+    </details>
+    <details>
+      <summary>用了图层效果的作品，给没装模组的人打开会坏掉吗？</summary>
+      <p>不会坏文件。模组不会修改你的作品文件格式，没装模组的 SAI2 也能正常打开，只是看不到模组加上的效果。需要分享给别人时，建议先合并图层或导出成 PNG。</p>
+    </details>
+    <details>
+      <summary>可以用 Photoshop 或 Clip Studio Paint 吗？</summary>
+      <p>可以（2.2 起）。在“设置 › 一般 › 绘图软件”切换后，动笔时间、每日打卡、作品记录与画布截图都跟着那个软件。Photoshop 的截图需要画面没被其他窗口挡住；Clip Studio Paint 开好几张画布时以最后打开的那张为准，截图是最后一次保存的样子，未保存的新画布不会记录。延时录制与模组目前只支持 SAI2。</p>
+    </details>
+    <details>
+      <summary>为什麽是 zip，不是单一个 exe？</summary>
+      <p>文件夹版启动时不用先把整个程序解开到暂存文件夹，打开比较快，也比较不容易被防毒软件误挡；程序内的自动更新也是直接替换这个文件夹。解压后运行 <code>DrawCompanion2.exe</code>，<code>_internal</code> 文件夹请不要删除或移走。</p>
+    </details>
+    <details>
+      <summary>更新后出问题怎麽办？</summary>
+      <p>新版连续三次没有正常启动，程序会自动退回上一版；也可以到“设置 › 一般 › 更新”按“回到上一版”。上一版完整保存在文件夹里的 <code>_previous</code>。</p>
+    </details>
+    <details>
+      <summary>需要安装 Python 或其他程序吗？</summary>
+      <p>不需要。zip 解压后的文件夹已经包含运行需要的所有东西，直接运行 <code>DrawCompanion2.exe</code>。延时录制用 Windows 内建的功能合成视频，也不用另外安装 ffmpeg。</p>
+    </details>
+    <details>
+      <summary>Windows 说“已保护您的电脑”，这个程序安全吗？</summary>
+      <p>那是 SmartScreen 对“没有数位签章、下载人数还少”的程序的提醒，不是侦测到病毒，按“其他信息 → 仍要运行”即可；详细步骤见 <a href="#smartscreen">第一次运行</a>。</p>
+    </details>
+    <details>
+      <summary>我的作品和记录会被上传吗？</summary>
+      <p>不会。记录、作品缩略图、设置都只存在你的电脑（程序所在的文件夹）。程序只会在抓参考图（大都会博物馆、芝加哥艺术博物馆、Unsplash、Pexels）、检查新版、浏览社区课程库与宠物库、启用授权，以及你打开 AI 评监时连接；只有你主动上架的课程与角色会上传，不会收集或发送你的使用数据。</p>
+    </details>
+    <details>
+      <summary>速写的倒数为什麽不动？</summary>
+      <p>默认是“下笔时才倒数”：要在 SAI2 已保存的画布上下笔才会倒数，停笔看参考图时会暂停。开始速写时会自动创建并打开一张画布；想改成一直倒数，到小窗的速写设置或“设置 → 参考图来源 → 练习画布”关闭。</p>
+    </details>
+    <details>
+      <summary>宠物挡到我画画怎麽办？</summary>
+      <p>可以把墨墨拖到任何地方；动笔时它会自动变半透明。快捷面板里的“隐藏 30 分”可以暂时收起来，系统托盘图标随时叫回来。</p>
+    </details>
+    <details>
+      <summary>可以换成自己画的角色吗？</summary>
+      <p>可以。到“设置 → 小帮手”，按阵容的“＋”创建新角色，指定各状态的图片即可；建议 512×512 透明背景的 APNG 或 WebP，也可以用排好多格的序列图。做好的角色包可以导出分享给其他人，或在角色的“数据”分页上架到社区宠物库；也可以从“社区宠物库”加入别人画的角色。</p>
+    </details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <picture><source srcset="../img/logo-dark.png" media="(prefers-color-scheme: light)"><img src="../img/logo-light.png" alt="" width="40" height="40"></picture>
+    <p>DrawCompanion · PaintTool SAI2 的辅助工具 · <a href="https://github.com/straydog3301/SAI2_DrawCompanion">GitHub</a> · <a href="buy.html">购买授权</a> · <a href="legal.html">服务条款与政策</a></p>
+    <p>PaintTool SAI 是 SYSTEMAX 的产品；本工具为个人开发的非官方辅助程序。</p>
+  </div>
+</footer>
+<script>
+fetch("https://lmegfdmegznkiqerhght.supabase.co/functions/v1/shop/info").then(function (r) { return r.json(); }).then(function (d) {
+  if (d && d.ok && d.price) document.getElementById("price").textContent = "NT$ " + Number(d.price).toLocaleString("zh-TW");
+}).catch(function () {});
+</script>
+<script src="../stats.js" defer></script>
+</body>
+</html>

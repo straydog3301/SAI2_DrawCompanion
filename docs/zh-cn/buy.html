@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>购买授权 · DrawCompanion</title>
+<meta name="description" content="购买 DrawCompanion 高级模组永久授权：支持支付宝、微信支付、银行卡。付款后取得序列号，在 App 的“模组”页输入即可激活。">
+<!-- 這頁是手寫的（Paddle 結帳），tools/zh_cn.py 不會用繁中購買頁覆蓋它 -->
+<link rel="alternate" hreflang="zh-Hant" href="https://straydog3301.github.io/SAI2_DrawCompanion/buy.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://straydog3301.github.io/SAI2_DrawCompanion/zh-cn/buy.html">
+<link rel="alternate" hreflang="en" href="https://straydog3301.github.io/SAI2_DrawCompanion/en/buy.html">
+<link rel="alternate" hreflang="ja" href="https://straydog3301.github.io/SAI2_DrawCompanion/ja/buy.html">
+<link rel="alternate" hreflang="x-default" href="https://straydog3301.github.io/SAI2_DrawCompanion/en/buy.html">
+<link rel="icon" href="../img/icon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0e12; --bg2: #15141b; --card: #1a1922; --line: #2a2933;
+    --text: #f2f1f6; --muted: #a8a6b8; --accent: #8b5cf6; --accent-btn: #7c3aed; --accent-soft: #2a2140;
+    --accent-text: #c4b5fd; --ok: #86efac; --warn: #fbbf6a; --bad: #fca5a5;
+    --radius: 18px;
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --bg: #f6f5fa; --bg2: #eeecf5; --card: #ffffff; --line: #e3e0ec;
+      --text: #1b1a22; --muted: #5c5a6b; --accent-soft: #ede7fd; --accent-text: #6d28d9;
+      --ok: #15803d; --warn: #b45309; --bad: #b91c1c;
+    }
+  }
+  :root[data-theme="dark"] { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Noto Sans SC", "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+    line-height: 1.7; -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent-text); }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 0 24px; }
+  @media (max-width: 600px) { .wrap { padding: 0 16px; } }
+  nav { border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text); text-decoration: none; }
+  .brand img { width: 32px; height: 32px; }
+  .lang { display: flex; gap: 2px; font-size: 14px; }
+  .lang a { color: var(--muted); padding: 4px 8px; border-radius: 8px; text-decoration: none; }
+  .lang a:hover { color: var(--text); }
+  .lang a[aria-current="page"] { background: var(--accent-soft); color: var(--accent-text); font-weight: 700; }
+  main { padding: 40px 0 64px; }
+  h1 { font-size: 30px; line-height: 1.3; margin: 0 0 8px; }
+  .lead { color: var(--muted); margin: 0 0 28px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; margin-bottom: 20px; }
+  .card h2 { font-size: 18px; margin: 0 0 12px; }
+  .price-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .price { font-size: 34px; font-weight: 900; }
+  .price small { font-size: 15px; font-weight: 500; color: var(--muted); }
+  .badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 700;
+           background: color-mix(in srgb, var(--warn) 18%, transparent); color: var(--warn); }
+  ul { margin: 8px 0 0; padding-left: 20px; }
+  li { margin: 2px 0; }
+  .muted { color: var(--muted); font-size: 14px; }
+  label.field { display: block; font-weight: 700; margin: 4px 0 6px; }
+  input[type=email], input[type=text] { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line);
+                      background: var(--bg2); color: var(--text); font: inherit; }
+  input[type=email]:focus, input[type=text]:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  details.card summary { cursor: pointer; list-style-position: inside; }
+  .msg.ok { color: var(--ok); }
+  .agree { display: flex; gap: 10px; align-items: flex-start; margin: 16px 0; font-size: 14px; color: var(--muted); }
+  .agree input { margin-top: 5px; width: 18px; height: 18px; flex: none; accent-color: var(--accent-btn); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 22px; border-radius: 12px;
+         font: inherit; font-weight: 700; font-size: 16px; border: 1px solid transparent; cursor: pointer; text-decoration: none; }
+  .btn.primary { background: var(--accent-btn); color: #fff; width: 100%; }
+  .btn.primary:disabled { opacity: .55; cursor: default; }
+  .btn.ghost { background: transparent; color: var(--accent-text); border-color: var(--line); }
+  .msg { margin-top: 12px; font-size: 14px; min-height: 1em; }
+  .msg.bad { color: var(--bad); }
+  .serial { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 24px; font-weight: 700; letter-spacing: .04em;
+            background: var(--accent-soft); color: var(--accent-text); padding: 14px 16px; border-radius: 12px;
+            word-break: break-all; margin: 8px 0 12px; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .status-ok { color: var(--ok); font-weight: 700; }
+  .status-wait { color: var(--warn); font-weight: 700; }
+  .status-bad { color: var(--bad); font-weight: 700; }
+  ol { margin: 8px 0 0; padding-left: 22px; }
+  .pay-methods { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 0; }
+  .pay-methods span { font-size: 13px; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: 14px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="brand" href="./"><picture><source srcset="../img/logo-dark.png" media="(prefers-color-scheme: light)"><img src="../img/logo-light.png" alt=""></picture>DrawCompanion</a><div class="lang"><a href="../buy.html" hreflang="zh-Hant">繁中</a><a href="buy.html" hreflang="zh-Hans" aria-current="page">简中</a><a href="../en/buy.html" hreflang="en">EN</a><a href="../ja/buy.html" hreflang="ja">日本語</a></div></div></nav>
+<main><div class="wrap">
+  <h1>购买 DrawCompanion 授权</h1>
+  <p class="lead">付款后会收到序列号，在 App 的“模组”页粘贴就能激活高级模组。</p>
+
+  <section id="order-view" class="card" hidden>
+    <h2>订单结果</h2>
+    <p id="order-status"></p>
+    <div id="order-paid" hidden>
+      <div class="serial" id="serial"></div>
+      <div class="row">
+        <button class="btn ghost" id="copy" type="button">复制序列号</button>
+      </div>
+      <p class="muted" style="margin-top:12px">序列号也会寄到你的邮箱（几分钟内，没收到请查看垃圾邮件）。激活方式：</p>
+      <ol class="muted">
+        <li>打开一次 SAI2（需要已安装 SAI 授权证书）。</li>
+        <li>在 DrawCompanion 的“模组”页粘贴序列号，点击“激活”。</li>
+        <li>重新启动 SAI2，所有高级模组就可以使用。</li>
+      </ol>
+      <p class="muted">换电脑或重装系统时，用同一组序列号重新激活即可。一组序列号绑定一份 SAI 授权。</p>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn ghost" id="new-order" type="button">购买另一份授权</button>
+    </div>
+  </section>
+
+  <section id="buy-view">
+    <div class="card">
+      <div class="price-row">
+        <h2 style="margin:0">DrawCompanion 高级模组授权（永久）</h2>
+        <span class="badge" id="env-badge" hidden>测试环境（不会实际扣款）</span>
+      </div>
+      <div class="price" id="price">—</div>
+      <p class="muted" id="price-note" style="margin:0">一次购买、永久使用，不会自动续费。最终价格（含税）与币别以结账窗口显示为准。</p>
+      <ul>
+        <li><b>液化笔刷</b>：推移、旋转、缩拢、膨胀，可以跟随压感</li>
+        <li><b>图层效果</b>：投影、外发光、内发光、描边、浮雕</li>
+        <li><b>调整图层</b>，以及曲线、色阶、色彩平衡、渐变映射、色差、动感／径向模糊等滤镜</li>
+        <li><b>逐帧动画</b>：每帧停留时间，导出 MP4、GIF、APNG</li>
+        <li><b>步骤记录</b>与<b>自动动作</b></li>
+        <li>笔刷新参数、Gamut Lock 色环、保存选区、图层标记颜色</li>
+        <li>换电脑可以重新激活</li>
+      </ul>
+      <p class="muted" style="margin-top:12px">需要正版 PaintTool SAI Ver.2（2026 版）。二值化、色调分离、像素化免费使用，不需要购买。</p>
+    </div>
+
+    <form class="card" id="buy-form" novalidate>
+      <label class="field" for="email">Email</label>
+      <input type="email" id="email" autocomplete="email" required placeholder="you@example.com" maxlength="254">
+      <p class="muted" style="margin:6px 0 0">序列号会寄到这个邮箱，请确认没有打错。</p>
+      <label class="agree">
+        <input type="checkbox" id="agree">
+        <span>我已阅读并同意<a href="legal.html#terms" target="_blank">服务条款</a>、<a href="legal.html#privacy" target="_blank">隐私政策</a>与<a href="legal.html#refund" target="_blank">退款政策</a>。我了解本订单由线上经销商 Paddle.com 处理，Paddle 是这笔订单的卖方（Merchant of Record）；付款后 14 天内可无条件全额退款。</span>
+      </label>
+      <button class="btn primary" id="pay" type="submit">前往付款</button>
+      <div class="pay-methods" aria-label="支持的付款方式"><span>支付宝</span><span>微信支付</span><span>银行卡</span></div>
+      <div class="msg" id="msg" role="status"></div>
+      <p class="muted" style="margin:12px 0 0">付款由 Paddle 处理，我们看不到你的付款信息。可用的付款方式依你所在地区与设备而定（微信支付仅限电脑端）。</p>
+    </form>
+
+    <div class="card" id="trial-card">
+      <h2>先免费试用 14 天</h2>
+      <p class="muted" style="margin:0 0 14px">还不确定要不要买？到 Gumroad 免费领取试用授权码（$0，不用绑卡），从第一次激活起 14 天内可以使用全部高级模组。每份 SAI 授权只能试用一次。</p>
+      <a class="btn ghost" href="https://drawmate.gumroad.com/l/drawcompanion-14day" rel="noopener">免费领取 14 天试用</a>
+    </div>
+  </section>
+
+  <details class="card" id="lookup-card">
+    <summary><h2 style="display:inline">找回序列号</h2></summary>
+    <form id="lookup-form" novalidate style="margin-top:12px">
+      <p class="muted" style="margin-top:0">输入购买时的 Email 和订单编号（在序列号邮件里，DP 开头），序列号邮件会重新寄到购买时的邮箱。也可以到 <a href="https://paddle.net/" rel="noopener">paddle.net</a> 查询 Paddle 的订单与收据。</p>
+      <label class="field" for="lk-email">购买时的 Email</label>
+      <input type="email" id="lk-email" autocomplete="email" maxlength="254">
+      <label class="field" for="lk-trade" style="margin-top:12px">订单编号</label>
+      <input type="text" id="lk-trade" maxlength="20" autocomplete="off" spellcheck="false" placeholder="DP26…">
+      <button class="btn ghost" id="lk-btn" type="submit" style="margin-top:16px">重寄序列号邮件</button>
+      <div class="msg" id="lk-msg" role="status"></div>
+    </form>
+  </details>
+</div></main>
+
+<footer><div class="wrap">
+  <a href="legal.html#terms">服务条款</a> · <a href="legal.html#refund">退款政策</a> · <a href="legal.html#privacy">隐私政策</a> · <a href="legal.html#contact">联系我们</a><br>
+  本页订单由 Paddle.com 作为卖方（Merchant of Record）处理。PaintTool SAI 是 SYSTEMAX 的产品；本工具为个人开发的非官方辅助程序。
+</div></footer>
+
+<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+<script>
+(function () {
+  "use strict";
+  var API = "https://lmegfdmegznkiqerhght.supabase.co/functions/v1/shop";
+  var KEY = "dc_order_token_cn";       // 和繁中（綠界）購買頁分開
+  var $ = function (id) { return document.getElementById(id); };
+  var cfg = null;              // { env, client_token, price_id }（後台設定；都不是機密）
+  var pending = null;          // 正在結帳的訂單 { token, trade_no }
+
+  function store(get, value) {
+    try {
+      if (get) return localStorage.getItem(KEY);
+      if (value) localStorage.setItem(KEY, value); else localStorage.removeItem(KEY);
+    } catch (e) { return null; }
+  }
+
+  function call(path, body) {
+    return fetch(API + path, body === undefined ? {} : {
+      method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body)
+    }).then(function (r) { return r.json().catch(function () { return { ok: false, message: "服务器回应格式不正确。" }; }); });
+  }
+
+  function showMsg(text) { var m = $("msg"); m.textContent = text || ""; m.className = "msg" + (text ? " bad" : ""); }
+
+  function resetPay() { $("pay").disabled = false; $("pay").textContent = "前往付款"; }
+
+  function onPaddleEvent(ev) {
+    if (!ev || !pending) return;
+    if (ev.name === "checkout.completed") {
+      store(false, pending.token);
+      var t = pending.token;
+      pending = null;
+      setTimeout(function () { try { Paddle.Checkout.close(); } catch (e) {} checkOrder(t); }, 1500);
+    } else if (ev.name === "checkout.closed") {
+      pending = null;
+      resetPay();
+    }
+  }
+
+  // 初始化 Paddle.js，顯示依所在地區換算的價格
+  call("/paddle/info").then(function (d) {
+    if (!d || !d.ok || typeof Paddle === "undefined") throw new Error();
+    cfg = d;
+    $("env-badge").hidden = d.env !== "sandbox";
+    if (d.env === "sandbox") Paddle.Environment.set("sandbox");
+    Paddle.Initialize({ token: d.client_token, eventCallback: onPaddleEvent });
+    return Paddle.PricePreview({ items: [{ priceId: d.price_id, quantity: 1 }] });
+  }).then(function (r) {
+    var li = r && r.data && r.data.details && r.data.details.lineItems && r.data.details.lineItems[0];
+    if (li && li.formattedTotals) $("price").innerHTML = li.formattedTotals.total + " <small>一次购买</small>";
+  }).catch(function () {
+    if (!cfg) showMsg("付款服务暂时无法连接，请稍后刷新这个页面。");
+  });
+
+  $("buy-form").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var email = $("email").value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { showMsg("请输入正确的 Email。"); return; }
+    if (!$("agree").checked) { showMsg("请先勾选同意购买说明。"); return; }
+    if (!cfg) { showMsg("付款服务暂时无法连接，请稍后刷新这个页面。"); return; }
+    showMsg("");
+    $("pay").disabled = true;
+    $("pay").textContent = "建立订单中…";
+    call("/paddle/checkout", { email: email, agree: true }).then(function (d) {
+      if (!d || !d.ok) throw new Error((d && d.message) || "建立订单失败，请稍后再试。");
+      pending = { token: d.token, trade_no: d.trade_no };
+      $("pay").textContent = "请在付款窗口完成付款…";
+      Paddle.Checkout.open({
+        items: [{ priceId: d.price_id, quantity: 1 }],
+        customer: { email: email },
+        customData: { trade_no: d.trade_no },
+        settings: { displayMode: "overlay", locale: "zh-Hans", allowLogout: false }
+      });
+    }).catch(function (e) {
+      showMsg(e.message || "连不上服务器，请稍后再试。");
+      pending = null;
+      resetPay();
+    });
+  });
+
+  var polls = 0;
+  function checkOrder(token) {
+    $("order-view").hidden = false;
+    $("buy-view").hidden = true;
+    call("/order", { token: token }).then(function (d) {
+      var st = $("order-status");
+      if (!d || !d.ok) { st.className = "status-bad"; st.textContent = "查不到订单。"; return; }
+      if (d.status === "paid") {
+        st.className = "status-ok";
+        st.textContent = "付款完成，以下是你的序列号（订单 " + d.trade_no + "）";
+        $("serial").textContent = d.serial;
+        $("order-paid").hidden = false;
+      } else if (d.status === "refunded") {
+        st.className = "status-bad";
+        st.textContent = "这笔订单已经退款，序列号已停用（订单 " + d.trade_no + "）。";
+      } else if (d.status === "failed") {
+        st.className = "status-bad";
+        st.textContent = "付款没有完成（订单 " + d.trade_no + "）。";
+      } else {
+        st.className = "status-wait";
+        st.textContent = polls < 60 ? "正在确认付款结果…（订单 " + d.trade_no + "）"
+          : "还没收到付款结果。如果已经付款，序列号会寄到你的邮箱；也可以稍后刷新这个页面。";
+        if (polls++ < 60) setTimeout(function () { checkOrder(token); }, 3000);
+      }
+    }).catch(function () {
+      $("order-status").className = "status-bad";
+      $("order-status").textContent = "连不上服务器，请稍后刷新这个页面。";
+    });
+  }
+
+  $("copy").addEventListener("click", function () {
+    var t = $("serial").textContent;
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () {
+      $("copy").textContent = "已复制";
+    }).catch(function () { $("copy").textContent = "请手动选取复制"; });
+  });
+
+  $("new-order").addEventListener("click", function () {
+    store(false, null);
+    location.reload();
+  });
+
+  $("lookup-form").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var m = $("lk-msg"), email = $("lk-email").value.trim(), trade = $("lk-trade").value.trim().toUpperCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || !/^[A-Z0-9]{1,20}$/.test(trade)) {
+      m.className = "msg bad"; m.textContent = "请输入购买时的 Email 和订单编号。"; return;
+    }
+    $("lk-btn").disabled = true;
+    call("/lookup", { email: email, trade_no: trade }).then(function (d) {
+      m.className = "msg " + (d && d.ok ? "ok" : "bad");
+      m.textContent = d && d.ok ? "如果信息正确，序列号邮件会在几分钟内寄到购买时的邮箱（也请查看垃圾邮件）。"
+                                : "服务器暂时无法处理，请稍后再试。";
+    }).catch(function () {
+      m.className = "msg bad"; m.textContent = "连不上服务器，请稍后再试。";
+    }).then(function () { $("lk-btn").disabled = false; });
+  });
+
+  var token = store(true);
+  if (token) checkOrder(token);
+})();
+</script>
+<script src="../stats.js" defer></script>
+</body>
+</html>
