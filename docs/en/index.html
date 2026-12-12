@@ -383,7 +383,47 @@
     <p class="update-how">The app checks for updates on its own. Go to "Settings › General › Updates" and click "Update and restart". Records and settings are kept.</p>
 
     <details class="rel" open>
-      <summary><span class="ver">v2.6.1</span><span class="tag">Current</span><span class="date">2026-12-06</span></summary>
+      <summary><span class="ver">v2.7.0</span><span class="tag">Current</span><span class="date">2026-12-12</span></summary>
+      <p class="lead2">Module panels can dock inside the SAI2 window; new CMYK soft proofing, reference board and layer alignment tools; a much faster Liquify brush; Android (SAI Pen) support; and a Simplified Chinese interface.</p>
+      <h4>Panel docking</h4>
+      <ul>
+        <li><b>Dock into the SAI2 window</b>: drag module panels to the left, right or bottom of the SAI2 window, merge them into tabs or split them in any direction; drag one out to float it again</li>
+        <li><b>Collapse</b>: a tab area, a single column or a whole side folds into a thin strip; click a name on the strip to expand it. Optionally keep only one area open per column</li>
+        <li><b>Tab sets and panel layouts</b>: each side stores up to 6 tab sets, switched from the side strip; “Panel layouts” stores up to 8 whole arrangements, the first 3 with shortcuts</li>
+      </ul>
+      <h4>New tools</h4>
+      <ul>
+        <li><b>CMYK soft proofing</b>: load a CMYK ICC profile and preview print colors on the canvas, with a draggable split to compare against the original; check out-of-gamut, total ink and rich black, and turn any of them into a selection in one click; export CMYK PSD / TIFF with the ICC embedded</li>
+        <li><b>View modes</b>: show the canvas in grayscale to judge values, or simulate protanopia, deuteranopia or tritanopia; display only, layers are untouched; shortcuts available</li>
+        <li><b>Reference board</b>: arrange several reference images freely like PureRef (drop or paste), move, scale, flip and rotate them, Alt+click to pick a color; the board saves itself</li>
+        <li><b>Layer alignment</b>: align the selected layers (left, center, top…), distribute them horizontally or vertically, or arrange them in a grid by layer order; align to the canvas, the selection or the current layer; it is a single “Move layer” step and can be recorded in Actions</li>
+        <li><b>Pressure curve per brush</b>: each brush keeps its own curve, saved with the tool settings</li>
+        <li><b>Batch export of layer comps</b>: save every comp, or every top-level layer / folder, as a PNG</li>
+        <li><b>Color wheel</b>: new “Triangle” mode (hue ring with a saturation / value triangle), RYB artist's wheel and color-harmony guides; “Lock value” now uses OKLab lightness so hues look equally bright</li>
+      </ul>
+      <h4>Seamless preview and animation</h4>
+      <ul>
+        <li><b>Redesigned seamless preview panel</b>: tile grid (creates a dedicated grid paper), linked cells (cells with the same content change together, one undo), tile list (usage counts, highlighted on the canvas) and tile stamp (click or drag to stamp tiles on the canvas, right-click to pick); preview the tiling right on the canvas; grid export can output the whole canvas, the selection, the preview range or unique tiles (tileset)</li>
+        <li><b>Offset (wrap)</b>: can wrap within the current layer's content only, with horizontal / vertical gaps</li>
+        <li><b>Animation timeline</b>: drag the dot at a cell's bottom-right to change its hold (later cells move along), or the top-left dot to share length with the previous cell; double-click a cell to select its layer, a track name to select the track folder</li>
+      </ul>
+      <h4>Android (SAI Pen / Winlator)</h4>
+      <ul>
+        <li>The Mods page exports an Android module package so SAI2 in SAI Pen or Winlator can use the modules; when the app runs under Wine it installs the right build automatically</li>
+        <li>Fixed: covered panels that could not be brought back (the menu also gets “Bring back all panels”), two-finger rotate drawing a line, Alt / Space stuck after rotating, and a hardware keyboard's Ctrl+Z / Ctrl+Y not responding after Alt+Space</li>
+      </ul>
+      <h4>Improvements</h4>
+      <ul>
+        <li><b>Much faster Liquify brush</b>: only what changed is recomputed, on several cores, about 7× faster; large brushes show a preview while dragging and finish at full quality on release, with exactly the same result as before</li>
+        <li><b>Simplified Chinese</b>: the app, modules and website are now available in Simplified Chinese, chosen automatically when Windows uses it</li>
+        <li><b>New SAI2 builds</b>: on a SAI2 build that is not supported yet, the modules try to locate what they need automatically and only turn on when everything is found; otherwise they wait for a DrawCompanion update as before</li>
+        <li>CMYK: exporting large canvases no longer fails; PSD / TIFF are compressed and store the resolution; more accurate color conversion</li>
+        <li>Docked panels: fixed ghosting while resizing and wrong colors after restoring from minimized; handles display scaling changes</li>
+      </ul>
+    </details>
+
+    <details class="rel">
+      <summary><span class="ver">v2.6.1</span><span class="date">2026-12-06</span></summary>
       <p class="lead2">Adds support for SAI2 2026.12.06.</p>
       <h4>New</h4>
       <ul>
