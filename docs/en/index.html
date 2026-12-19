@@ -176,7 +176,7 @@
         <a class="btn ghost" href="buy.html">See price &amp; buy</a>
       </div>
     </div>
-    <p class="req-line"><b>Requires a licensed PaintTool SAI Ver.2 (2026 build)</b>: currently supports 2026.10.19, 2026.11.20, 2026.11.29, 2026.12.01 and 2026.12.06. When SAI2 updates, DrawCompanion follows quickly and your license stays valid.</p>
+    <p class="req-line"><b>Requires a licensed PaintTool SAI Ver.2 (2026 build)</b>: currently supports 2026.10.19, 2026.11.20, 2026.11.29, 2026.12.01, 2026.12.06 and 2026.12.16. When SAI2 updates, DrawCompanion follows quickly and your license stays valid.</p>
   </div>
 </section>
 
@@ -406,7 +406,37 @@
     <p class="update-how">The app checks for updates on its own. Go to "Settings › General › Updates" and click "Update and restart". Records and settings are kept.</p>
 
     <details class="rel" open>
-      <summary><span class="ver">v2.7.0</span><span class="tag">Current</span><span class="date">2026-12-12</span></summary>
+      <summary><span class="ver">v2.7.1</span><span class="tag">Current</span><span class="date">2026-12-19</span></summary>
+      <p class="lead2">Support for SAI2 2026.12.16; a reworked animation timeline; pinned canvas, multi-tile stamp and stamp eraser in the tile panel; Liquify works on layer folders.</p>
+      <h4>New</h4>
+      <ul>
+        <li><b>Supports SAI2 2026.12.16</b>: module features and licensing work with the new build, and older builds keep working. This SAI2 build removed its own Liquify tool type, so “Add tool → Liquify” now creates the module’s own Liquify tool (based on Smudge) with the same mode options and density as strength; renaming a Smudge tool to start with “Liquify” also turns it into a Liquify tool</li>
+        <li><b>Liquify on layer folders</b>: with a folder selected, Liquify applies to every layer inside it</li>
+        <li><b>Tile stamp eraser</b>: Shift+left-click clears cells in stamp mode; stamp mode no longer needs a tile selected, and with no pattern a left-click erases</li>
+      </ul>
+      <h4>Animation timeline</h4>
+      <ul>
+        <li><b>Click to select</b>: click a cell to select it, drag to select a range (across tracks); drag on the frame-number bar to scrub</li>
+        <li><b>Drag cells to another track</b>: their layers move into that track’s folder, with undo; dropping within the same track lets you choose move or copy, insert or overwrite</li>
+        <li><b>Timing</b>: Alt+drag a whole track to change its start frame; each track can loop, ping-pong, hold the last frame or hide, and a stop line sets where it ends</li>
+        <li><b>Animation end line</b> sets the length of the whole animation and its export; <b>per-track onion skin</b>, several tracks at once</li>
+        <li><b>Switching frames selects the frame’s layer</b>, so you can draw right away (can be turned off in the track menu)</li>
+        <li>Fixed: synced playback fast-forwarding the canvas when it starts; the playhead now steps frame by frame through held cells</li>
+      </ul>
+      <h4>Seamless preview (tile panel)</h4>
+      <ul>
+        <li><b>Pinned canvas</b>: pin favourite tiles to a small canvas in the panel, independent of layers and saved with the file; set rows and columns, box-select, cut / copy / paste with Ctrl+X / C / V and export to PNG</li>
+        <li><b>Multi-tile stamp</b>: stamp a selected group of tiles at once, one undo step per stroke; right-drag a canvas area with the stamp to use it as the pattern</li>
+        <li><b>Stamp onto the current layer</b>, skipping cells that already match; pin items in the tile list; a “?” help button in the panel</li>
+      </ul>
+      <h4>Fixes</h4>
+      <ul>
+        <li>Occasional SAI2 interface stalls while a module panel is open</li>
+      </ul>
+    </details>
+
+    <details class="rel">
+      <summary><span class="ver">v2.7.0</span><span class="date">2026-12-12</span></summary>
       <p class="lead2">Module panels can dock inside the SAI2 window; new CMYK soft proofing, reference board and layer alignment tools; a much faster Liquify brush; Android (SAI Pen) support; and a Simplified Chinese interface.</p>
       <h4>Panel docking</h4>
       <ul>
@@ -741,7 +771,7 @@
     </details>
     <details>
       <summary>Which version of SAI2 do the Pro Modules need?</summary>
-      <p>A licensed PaintTool SAI Ver.2, 2026 build (currently 2026.10.19, 2026.11.20, 2026.11.29, 2026.12.01 and 2026.12.06); the license is tied to your SAI license certificate. Older SAI2 builds and SAI1 can't use the Pro Modules, but the free features such as the drawing companion and brush import still work. When a new SAI2 build comes out, your license stays valid until DrawCompanion adds support.</p>
+      <p>A licensed PaintTool SAI Ver.2, 2026 build (currently 2026.10.19, 2026.11.20, 2026.11.29, 2026.12.01, 2026.12.06 and 2026.12.16); the license is tied to your SAI license certificate. Older SAI2 builds and SAI1 can't use the Pro Modules, but the free features such as the drawing companion and brush import still work. When a new SAI2 build comes out, your license stays valid until DrawCompanion adds support.</p>
     </details>
     <details>
       <summary>Will files that use layer effects break for people without the modules?</summary>
