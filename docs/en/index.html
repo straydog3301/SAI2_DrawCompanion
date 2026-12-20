@@ -406,7 +406,26 @@
     <p class="update-how">The app checks for updates on its own. Go to "Settings › General › Updates" and click "Update and restart". Records and settings are kept.</p>
 
     <details class="rel" open>
-      <summary><span class="ver">v2.7.1</span><span class="tag">Current</span><span class="date">2026-12-19</span></summary>
+      <summary><span class="ver">v2.7.2</span><span class="tag">Current</span><span class="date">2026-12-20</span></summary>
+      <p class="lead2">Create a keyframe at the playhead (Alt+K); single-key shortcuts; the tile list works with layer folders; smoother resizing of docked panels.</p>
+      <h4>New</h4>
+      <ul>
+        <li><b>Keyframe at the playhead</b>: pick a track, move the playhead and press Alt+K (or right-click a cel → “Create a keyframe at this frame”). The cel is duplicated and its hold is split at the playhead, so you can draw on the new one right away; the whole action is one undo step</li>
+        <li><b>Holds resize live</b>: dragging a cel’s hold moves the timeline and the following cels directly instead of showing a yellow box</li>
+        <li><b>Single-key shortcuts</b>: e.g. set Play to Space (tap to play, hold still gives SAI2’s hand tool); they don’t fire while you type in a text field</li>
+        <li><b>Tile list for layer folders</b>: selecting a layer folder builds tiles from the folder’s composite (view only — no stamp or linking)</li>
+      </ul>
+      <h4>Fixes</h4>
+      <ul>
+        <li>Resizing docked panels: dragging an edge now shows a preview line and applies on release — no more flicker, ghost trails or jittery panel contents</li>
+        <li>With the tile stamp on, the mouse wheel and zoom shortcuts work again (zooming around the cursor)</li>
+        <li>The tile grid layer is no longer created inside a layer folder or duplicated when opening older files</li>
+        <li>Android (Wine) build uses less CPU: one pass for panel overlap checks, once per second when idle, and no window scanning while drawing</li>
+      </ul>
+    </details>
+
+    <details class="rel">
+      <summary><span class="ver">v2.7.1</span><span class="date">2026-12-19</span></summary>
       <p class="lead2">Support for SAI2 2026.12.16; a reworked animation timeline; pinned canvas, multi-tile stamp and stamp eraser in the tile panel; Liquify works on layer folders.</p>
       <h4>New</h4>
       <ul>
